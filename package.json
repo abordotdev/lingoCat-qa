@@ -1,0 +1,71 @@
+{
+  "name": "lingocat",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && npm run openapi",
+    "openapi": "node scripts/export-openapi.ts",
+    "build:web": "tsc && vite build --mode web",
+    "gate:set": "node scripts/set-gate-password.ts",
+    "server": "node server/index.ts",
+    "start": "npm run build && node server/index.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:rules": "node scripts/test-rules.ts",
+    "test:firebase": "node scripts/test-firebase.ts",
+    "test:load": "node scripts/load-test.ts",
+    "test:all": "npm run test && npm run test:e2e",
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "test:e2e:fast": "playwright test --grep-invert @visual",
+    "test:e2e:ui": "playwright test --ui",
+    "test:visual:update": "playwright test tests/visual --update-snapshots",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js}": [
+      "eslint --fix --max-warnings 10",
+      "prettier --write --ignore-unknown"
+    ],
+    "*.{json,md,css,yml}": [
+      "prettier --write --ignore-unknown"
+    ]
+  },
+  "dependencies": {
+    "@fastify/static": "^10.1.3",
+    "@fastify/swagger": "^9.8.1",
+    "@fastify/swagger-ui": "^6.1.1",
+    "fastify": "^5.12.0",
+    "firebase": "^12.18.0",
+    "lucide-react": "^1.31.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.0.5",
+    "autocannon": "^9.0.0",
+    "eslint": "^10.8.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.4",
+    "globals": "^17.11.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.3.0",
+    "prettier": "^3.9.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.67.0",
+    "vite": "^8.2.1",
+    "vitest": "^4.1.10"
+  }
+}

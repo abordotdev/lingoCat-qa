@@ -1,0 +1,78 @@
+node_modules/
+dist/
+coverage/
+*.log
+playwright-report/
+test-results/
+
+# Local launcher artefacts and ad-hoc screenshots
+home-check.png
+
+# Local database created by the API server
+*.db
+*.db-shm
+*.db-wal
+
+# Automatic JSON backups of user accounts - private data, stays on this computer
+kopie/
+
+# Private notes stay on this computer
+.notes/
+
+# Private planning docs, not for publication
+docs/QA-SPEC.md
+docs/SPEC-konta-logowanie.md
+dist-web/
+dist-emulator/
+
+# Firebase CLI deploy cache
+.firebase/
+
+# --- Shared ignore rules ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
+credentials.json
+serviceAccount*.json
+firebase-adminsdk*.json
+.firebaserc.local
+.claude/settings.local.json
+.claude/scratch/
+.cursor/scratch/
+.superpowers/
+.playwright-mcp/
+scratch/
+scratchpad/
+transcripts/
+*.transcript.md
+notes-private/
+docs/private/
+*.sqlite
+*.sqlite3
+firestore-debug.log
+firebase-debug.log
+dist-*/
+build/
+out/
+.astro/
+.vite/
+.cache/
+.tmp/
+tmp/
+blob-report/
+.playwright/
+.test-home/
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+
+# === Local working notes ===
+STAN.md
+PYTANIA.md
