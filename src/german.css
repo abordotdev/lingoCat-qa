@@ -1,0 +1,529 @@
+/* The German course. Colours follow the rest of the app: ink #302c45, violet #675bd3, cream #f4f0e9. */
+
+/* The three article colours schools use: der blue, die red, das green. */
+.de-der {
+  --article: #3f7fd6;
+  --article-soft: #e3eefc;
+}
+.de-die {
+  --article: #d6505a;
+  --article-soft: #fde5e7;
+}
+.de-das {
+  --article: #3a9f62;
+  --article-soft: #def4e7;
+}
+
+/* ---------------------------------------------------------------- language switch in the sidebar */
+
+.language-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+.language-switch button {
+  border: 2px solid #e4dfd7;
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px 4px;
+  font:
+    600 13px Fredoka,
+    sans-serif;
+  color: #302c45;
+  cursor: pointer;
+}
+.language-switch button.active {
+  border-color: #675bd3;
+  background: #efedff;
+}
+@media (max-width: 850px) {
+  /* In the bottom bar the switch is a narrow stack, so the menu keeps the width it had before. */
+  .sidebar .language-switch {
+    flex: 0 0 60px;
+    grid-template-columns: 1fr;
+    gap: 3px;
+    margin: 0;
+  }
+  .sidebar .language-switch button {
+    padding: 3px 2px;
+    border-width: 1.5px;
+    border-radius: 8px;
+    font-size: 10px;
+  }
+  /* As many equal columns as there are buttons: six in English, three in German. */
+  .app-shell .sidebar nav {
+    grid-template-columns: none !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .app-shell .sidebar nav button {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 520px) {
+  /* A phone has no room for six labels beside the switch: icons only. The label stays in the
+   * accessibility tree (clipped, not removed), so the button keeps its name. */
+  .app-shell .sidebar nav button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .app-shell .sidebar nav button {
+    position: relative;
+    justify-content: center;
+    overflow: visible;
+  }
+}
+
+/* ---------------------------------------------------------------- home: the review and the lessons */
+
+.de-home {
+  display: grid;
+  gap: 18px;
+}
+.de-review-hero {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  border: 0;
+  border-radius: 24px;
+  padding: 22px 26px;
+  background: linear-gradient(120deg, #675bd3, #8b6fe0);
+  color: #fff;
+  box-shadow: 0 10px 24px #675bd340;
+  cursor: pointer;
+}
+.de-review-icon {
+  font-size: 52px;
+}
+.de-review-text {
+  display: grid;
+  gap: 4px;
+}
+.de-review-text small {
+  font:
+    700 11px 'DM Sans',
+    sans-serif;
+  letter-spacing: 1.3px;
+  opacity: 0.85;
+}
+.de-review-text b {
+  font:
+    700 26px Fredoka,
+    sans-serif;
+}
+.de-section-title {
+  margin: 6px 0 0;
+  font:
+    600 22px Fredoka,
+    sans-serif;
+  color: #302c45;
+}
+.de-activities {
+  margin-top: 4px;
+}
+
+/* The prize on the review tile: the white cat exactly as the room draws it, with its eyes on top. */
+.de-review-prize {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: #ffffff2e;
+}
+.de-prize-cat {
+  position: relative;
+  width: 104px;
+  height: 104px;
+}
+.de-prize-cat img,
+.de-prize-cat svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.de-review-prize:not(.won) .de-prize-cat {
+  filter: drop-shadow(0 0 10px #fff8);
+}
+.de-review-prize em {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  font-style: normal;
+  font-size: 26px;
+}
+
+/* ---------------------------------------------------------------- flashcards */
+
+.de-flash {
+  display: grid;
+  gap: 18px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.de-flashcard {
+  --article: #675bd3;
+  --article-soft: #f4f0e9;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  min-height: 300px;
+  border: 3px solid var(--article);
+  border-radius: 26px;
+  background: #fff;
+  color: #302c45;
+  padding: 28px;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+.de-flashcard.flipped {
+  background: var(--article-soft);
+  transform: rotateY(360deg);
+}
+.de-flashcard b {
+  font:
+    700 40px Fredoka,
+    sans-serif;
+  color: var(--article);
+  text-align: center;
+}
+.de-flashcard small {
+  color: #756d89;
+  font-size: 15px;
+}
+.de-flash-emoji {
+  font-size: 72px;
+  line-height: 1;
+}
+.de-flash-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.de-flash-controls button,
+.de-done-actions button,
+.de-letters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: #675bd3;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.de-done-actions button:disabled,
+.de-letters button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------- questions */
+
+.de-picture {
+  font-size: 80px;
+}
+.de-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.de-gap {
+  display: inline-block;
+  min-width: 70px;
+  margin: 0 6px;
+  border-bottom: 3px dashed #675bd3;
+  color: #675bd3;
+}
+.de-say {
+  border: 0;
+  background: #efedff;
+  color: #675bd3;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+.de-sub {
+  text-align: center;
+  color: #756d89;
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+.quiz-options.de-houses button {
+  border: 3px solid var(--article);
+  background: var(--article-soft);
+  color: var(--article);
+  font:
+    700 28px Fredoka,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.de-letters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.de-letters button {
+  min-width: 52px;
+  justify-content: center;
+  font:
+    700 22px Fredoka,
+    sans-serif;
+  background: #efedff;
+  color: #675bd3;
+}
+.feedback-panel.revealed {
+  background: #fff3d6;
+  border: 2px solid #e2a92e;
+  color: #7a5310;
+}
+
+/* Building a sentence out of tiles. */
+.de-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 12px;
+  border: 2px dashed #cfc7e8;
+  border-radius: 16px;
+  background: #faf9ff;
+  font:
+    600 22px Fredoka,
+    sans-serif;
+  color: #302c45;
+  align-items: center;
+}
+.de-sentence.right {
+  border-color: #45a66a;
+  background: #dcf6e5;
+}
+.de-sentence.wrong {
+  border-color: #dc6258;
+}
+.de-placeholder {
+  color: #a49cb8;
+  font-size: 16px;
+}
+.de-sentence button,
+.de-tiles button {
+  border: 2px solid #cfc7e8;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font:
+    600 20px Fredoka,
+    sans-serif;
+  color: #302c45;
+  cursor: pointer;
+}
+.de-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+.de-tiles button.used {
+  visibility: hidden;
+}
+.de-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ---------------------------------------------------------------- results */
+
+.de-done {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.de-missed {
+  text-align: left;
+  background: #fff7e8;
+  border-radius: 14px;
+  padding: 14px 18px;
+  max-width: 100%;
+}
+.de-missed ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.de-unlock {
+  font:
+    600 18px Fredoka,
+    sans-serif;
+  color: #675bd3;
+}
+.de-stage-results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  display: grid;
+  gap: 6px;
+}
+.de-stage-results li {
+  display: grid;
+  grid-template-columns: 32px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #f4f0e9;
+  text-align: left;
+}
+.de-stage-results li.weak {
+  background: #fff1d6;
+}
+.de-stage-results em {
+  font-style: normal;
+  font-weight: 700;
+}
+.de-stage-results button {
+  padding: 6px 12px;
+}
+
+/* ---------------------------------------------------------------- the review's stage strip */
+
+.de-stage-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.de-stage-bar i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ece8e1;
+  font-size: 20px;
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.de-stage-bar i.done {
+  background: #dcf6e5;
+  filter: none;
+  opacity: 1;
+}
+.de-stage-bar i.now {
+  background: #efedff;
+  outline: 3px solid #675bd3;
+  filter: none;
+  opacity: 1;
+}
+.de-between {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e8e3dc;
+  border-radius: 25px;
+  padding: 40px 20px;
+  max-width: 620px;
+  margin: 10px auto;
+}
+.de-between-emoji {
+  font-size: 80px;
+}
+.de-between small {
+  font:
+    700 12px 'DM Sans',
+    sans-serif;
+  letter-spacing: 1.3px;
+  color: #756d89;
+}
+
+@media (max-width: 850px) {
+  .de-review-hero {
+    grid-template-columns: 1fr auto;
+    padding: 18px;
+  }
+  .de-review-icon {
+    display: none;
+  }
+  .de-review-prize {
+    width: 92px;
+    height: 92px;
+  }
+  .de-prize-cat {
+    width: 82px;
+    height: 82px;
+  }
+  .de-flashcard b {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .de-flashcard {
+    transition: none;
+  }
+}
+
+/* Five tiles (the deck and four games): two to a row on a tablet, smaller pictures, so all of them fit
+ * without scrolling past one huge card at a time. */
+.game-grid.de-activities {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.game-grid.de-activities button {
+  padding: 18px;
+}
+.game-grid.de-activities button > div {
+  font-size: 48px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.game-grid.de-activities h3 {
+  font-size: 19px;
+  margin: 6px 0 4px;
+}
+.game-grid.de-activities p {
+  margin: 0;
+  font-size: 14px;
+}
+@media (max-width: 520px) {
+  .game-grid.de-activities {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .game-grid.de-activities button {
+    padding: 12px;
+  }
+  .game-grid.de-activities p {
+    display: none;
+  }
+}

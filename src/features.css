@@ -1,0 +1,4040 @@
+/* Final visual overrides for the interactive pet room. Kept separate so base styles cannot override fitted items. */
+.pet-room-v2 .pet-status{
+  left: 50%; right: auto; bottom: 10px; transform: translateX(-50%);
+  width: 165px; z-index: 5;
+}
+
+@media (max-width: 850px){
+  /*
+   * 56px taller than the wide layout, and the cat, its status bubble and the closet all keep their
+   * distance from the top. The extra height therefore opens up as a free strip between the furniture
+   * and the cat, which is where the row of decorations lives here — see `.room-decor-row` below.
+   * Without it the closet and the fridge fill the whole floor and the row has nowhere to stand.
+   *
+   * The switch happens at 850px, the same width where the sidebar becomes a bottom bar. It used to be
+   * 760px, which left a band — a tablet held upright is 768-834px — where the room still hung its
+   * furniture outside itself at full desktop size while the page had already lost the sidebar's width.
+   * A 412px room with a 92px plant, an unscaled lamp and a fridge whose door was taller than the
+   * fridge: that band is what "everything is out of place on the tablet" meant.
+   */
+  .pet-room-v2{ height: 776px !important; min-height: 776px !important; }
+  .pet-room-v2 .pet-v2{ bottom: 326px !important; }
+  .pet-room-v2 .pet-status{ bottom: 301px !important; }
+}
+.floating-drag-icon{ position:fixed; left:-200px; top:-200px; width:84px; height:84px; display:grid; place-items:center; border-radius:50%; background:#fffaf0; border:3px solid #f1c96a; font-size:58px; box-shadow:0 12px 25px #3d2e2544; }
+.pet-color-marker{ display:none; }
+.pet-visual:has(.pet-color-pink)>img{ filter:sepia(.18) saturate(1.45) hue-rotate(285deg) drop-shadow(0 12px 8px #574a3c33); }
+.pet-visual:has(.pet-color-blue)>img{ filter:sepia(.15) saturate(1.35) hue-rotate(155deg) drop-shadow(0 12px 8px #574a3c33); }
+
+.reward-chest-backdrop{ position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:20px; background:#25213dba; backdrop-filter:blur(6px); }
+.reward-chest{ width:min(470px,100%); padding:34px; text-align:center; border:5px solid #f0c963; border-radius:28px; background:radial-gradient(circle at 50% 30%,#fff9d8,#fff 62%); box-shadow:0 28px 80px #17122988; }
+.reward-chest h2{ margin:8px 0 16px; }
+.chest-box{ display:block; width:190px; height:150px; margin:0 auto 16px; border:0; border-radius:25px; background:linear-gradient(#9d6136 0 42%,#714323 43%); box-shadow:inset 0 0 0 8px #e0ac45,0 13px 0 #4d2c18; transition:.25s; }
+.chest-box span{ font-size:86px; filter:drop-shadow(0 7px 5px #3e291b55); }
+.reward-chest:not(.opened) .chest-box{ animation:chest-wiggle 1.5s ease-in-out infinite; }
+.reward-chest.opened .chest-box{ background:radial-gradient(#fff8bd,#f4cc55); transform:translateY(-5px); }
+.reward-chest>strong{ display:block; margin:10px; font:700 23px Fredoka; color:#72531d; }
+.chest-close{ border:0; border-radius:12px; padding:12px 24px; background:#675bd3; color:#fff; font-weight:700; }
+@keyframes chest-wiggle { 0%,70%,100%{transform:rotate(0)} 78%{transform:rotate(-3deg)} 86%{transform:rotate(3deg)} 94%{transform:rotate(-2deg)} }
+
+.game-session-header{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:16px; margin-bottom:18px; padding:13px 15px; border:1px solid #e4ded7; border-radius:17px; background:#fff; box-shadow:0 6px 18px #4e456414; text-align:left; }
+.game-session-header>button{ display:flex; align-items:center; gap:6px; border:0; border-radius:11px; padding:10px 12px; background:#efedfb; color:#5e52c6; font-weight:700; }
+.game-session-header>div{ text-align:center; }
+.game-session-header small{ color:#8b8497; font-size:9px; letter-spacing:1.4px; font-weight:700; }
+.game-session-header h2{ margin:2px 0 0; font-size:22px; }
+.game-session-header>b{ min-width:45px; padding:7px 9px; border-radius:10px; background:#fff2ce; color:#846522; text-align:center; }
+@media(max-width:520px){.game-session-header>button span{display:none}.game-session-header{gap:8px}.game-session-header h2{font-size:18px}}
+.fridge-food{ position:relative; min-width:0; border:1px solid #c9dcdc; border-radius:9px; background:#fff; overflow:hidden; }
+.fridge-food>button:first-child{ width:100%; height:48px; padding:2px; border:0; border-radius:0; display:grid; grid-template-columns:1fr auto; grid-template-rows:1fr auto; place-items:center; background:#fff; color:#506363; cursor:grab; }
+.fridge-food>button:first-child span{ grid-row:1/3; font-size:26px; }
+.fridge-food>button:first-child b{ padding-right:4px; font-size:11px; }
+.fridge-food>button:first-child small{ padding-right:4px; max-width:45px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:8px; }
+.fridge-food>button:first-child:disabled{ filter:grayscale(1); opacity:.38; }
+.fridge-buy{ width:100%; height:22px; border:0; border-top:1px solid #dce8e8; border-radius:0; background:#dff3ef; color:#39776c; font-size:8px; font-weight:800; }
+.fridge-buy:disabled{ opacity:.35; }
+
+@media(max-width:850px){
+  .fridge-food>button:first-child{ height:43px; }
+  .fridge-food>button:first-child span{ font-size:23px; }
+}
+
+/* Larger room furniture and readable inventory icons. */
+@media(min-width:1101px){
+  .pet-room-v2 {}
+}
+.fridge-food>button:first-child{ height:59px; }
+.fridge-food>button:first-child span{ font-size:34px; }
+.fridge-food>button:first-child b{ font-size:13px; }
+.fridge-food>button:first-child small{ max-width:65px; font-size:10px; }
+.fridge-buy{ height:25px; font-size:10px; }
+
+/* Correct placement for the new wearable rewards. */
+.pet-visual>img{ position:relative; z-index:2; }
+/* Fur sprays are painted over the cat's silhouette, so they have to stay under hats and glasses. */
+.pet-costume:has(.pet-color-marker){ z-index:2; }
+
+/* Professional illustrated reward chest. */
+.reward-chest{ overflow:hidden; }
+.chest-box{ width:245px; height:205px; border-radius:0; background:transparent url('/assets/reward-chest.png') center/contain no-repeat; box-shadow:none; }
+.reward-chest:not(.opened) .chest-box span{ opacity:0; }
+.reward-chest.opened .chest-box{ width:185px; height:155px; border-radius:50%; background:radial-gradient(#fff8bd,#f4cc55); box-shadow:0 0 45px #f6ce55aa; }
+.reward-chest.opened .chest-box span{ font-size:90px; }
+
+@media(max-width:1100px) and (min-width:851px){
+  .pet-room-v2{}
+}
+
+/* Unified vitals panel above the room. */
+.pet-vitals{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid #e8e1d9;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fffdf9, #f8f4ff);
+  box-shadow: 0 8px 24px rgba(84, 68, 103, .08);
+}
+.pet-vitals .care-meter{ min-height: 70px; box-shadow: 0 3px 10px rgba(84, 68, 103, .06); }
+.pet-vitals .hunger-meter i > b{ background: linear-gradient(90deg, #f09a62, #f7c568); }
+.pet-vitals .energy-meter i > b{ background: linear-gradient(90deg, #7263d7, #a397ef); }
+.pet-vitals .clean-meter i > b{ background: linear-gradient(90deg, #48afd3, #8ce4ec); }
+.pet-care-stations{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pet-room-v2 .pet-status{ display: none !important; }
+
+/* Illustrated furniture replaces the former CSS blocks. */
+.pet-world-sleep .pet-visual::after,
+.pet-world-bath .pet-visual::after{
+  content: '';
+  position: absolute;
+  z-index: 8;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+.pet-world-sleep .pet-visual::after{
+  left: -48px;
+  right: -48px;
+  bottom: -26px;
+  height: 164px;
+  background: url('/assets/cat-bed.png') center bottom / contain no-repeat;
+}
+.pet-world-bath .pet-visual::after{
+  left: -56px;
+  right: -56px;
+  bottom: -31px;
+  height: 170px;
+  background: url('/assets/cat-bath.png') center bottom / contain no-repeat;
+}
+.pet-world-bath .pet-visual::before{
+  content: '○  ◌   ○  ◦';
+  color: #63c7e4;
+}
+
+@media (max-width: 760px){
+  .pet-vitals{ grid-template-columns: 1fr; gap: 8px; padding: 9px; }
+  .pet-vitals .care-meter{ min-height: 58px; }
+  .pet-care-stations{ grid-template-columns: 1fr 1fr; }
+  .pet-world-sleep .pet-visual::after{ left: -34px; right: -34px; height: 140px; }
+  .pet-world-bath .pet-visual::after{ left: -40px; right: -40px; height: 145px; }
+}
+
+/* One coordinate system shared by the room pet and the floating assistant. */
+.pet-visual{ position: relative; width: 230px; height: 230px; margin: 0 auto; }
+.pet-visual > img{ display: block; width: 230px !important; height: 230px !important; object-fit: contain; }
+.pet-costume{ position: absolute; inset: 0; width: 230px; height: 230px; pointer-events: none; z-index: 7; }
+.pet-v2.pet-happy, .pet-v2.pet-happy img{ animation: none !important; }
+.pet-v2.pet-happy{ transform: translateX(-50%) !important; }
+.pet-v2.pet-happy img{ transform: none !important; }
+
+.assistant-visual{ position: relative; display: block; width: 118px; height: 118px; }
+.assistant-visual > img{ display: block; width: 118px !important; height: 118px !important; object-fit: contain; }
+.assistant-visual > .pet-costume{ inset: 0 auto auto 0; transform: scale(.513043); transform-origin: left top; }
+
+.pet-care-stations{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.pet-care-stations > button, .care-meter{ min-height: 78px; border: 1px solid #e1dbd2; border-radius: 14px; background: #fff; padding: 11px 14px; color: #554f59; }
+.pet-care-stations > button{ display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr 1fr; column-gap: 10px; text-align: left; align-items: center; }
+.pet-care-stations > button span{ grid-row: 1 / 3; font-size: 38px; }
+.pet-care-stations > button b{ align-self: end; font-family: Fredoka, sans-serif; }
+.pet-care-stations > button small{ align-self: start; color: #847d87; }
+.care-meter{ display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-content: center; }
+.care-meter > span{ font-weight: 700; font-size: 13px; }
+.care-meter > i{ grid-column: 1 / 3; height: 8px; overflow: hidden; border-radius: 5px; background: #e9e4dc; }
+.care-meter > i > b{ display: block; height: 100%; background: linear-gradient(90deg,#6a5bd3,#91a7ef); }
+.care-meter:last-child > i > b{ background: linear-gradient(90deg,#57b6dc,#8de0ed); }
+.care-meter small{ color: #817a86; }
+
+@media (max-width: 850px){
+  .assistant-visual{ width: 82px; height: 82px; }
+  .assistant-visual > img{ width: 82px !important; height: 82px !important; }
+  .assistant-visual > .pet-costume{ transform: scale(.356522); }
+  .pet-care-stations{ grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Room is the center panel; furniture sits outside it. */
+@media (min-width: 851px){
+  .pet-room-v2 { overflow: visible !important;}
+  .pet-room-v2 .pet-status { right: 18px; top: 78px; }
+  .pet-room-v2 .coin-purse { right: 18px; }
+}
+
+/* Sleep scene: bed behind the pet, blanket in front and floating Zs. */
+.pet-world-sleep .pet-visual::before{
+  content: 'Z  z  z'; position: absolute; z-index: 9; right: -20px; top: 6px;
+  color: #7163cb; font: 700 23px Fredoka, sans-serif; letter-spacing: 4px;
+  animation: sleep-letters 1.2s ease-in-out infinite alternate;
+}
+.pet-world-sleep .pet-visual::after{
+  content: ''; position: absolute; z-index: 8; left: 8px; right: 8px; bottom: 5px; height: 92px;
+  border-radius: 28px 28px 14px 14px; background: linear-gradient(135deg,#8171dc,#a79bea);
+  border: 7px solid #5d4eb3; box-shadow: inset 0 10px 0 #c5bdfa, 0 8px 0 #9a693e;
+}
+.pet-world-sleep .pet-visual > img{ animation: sleepy-sway 1.5s ease-in-out infinite alternate; transform-origin: 50% 85%; }
+
+/* Bath scene: tub in front of the pet and animated bubbles around it. */
+.pet-world-bath .pet-visual::before{
+  content: '○  ◌   ○  ◦'; position: absolute; z-index: 9; left: 5px; right: 5px; top: 20px;
+  color: #74cce8; font: 700 30px sans-serif; text-shadow: 22px 42px 0 #bcecf7, 105px 20px 0 #8ad9ed;
+  animation: bath-bubbles 1s ease-in-out infinite alternate;
+}
+.pet-world-bath .pet-visual::after{
+  content: ''; position: absolute; z-index: 8; left: 3px; right: 3px; bottom: 0; height: 105px;
+  border-radius: 22px 22px 50px 50px; background: linear-gradient(#d8f5fb 0 22%,#76cbe4 23%);
+  border: 7px solid #4ca9c8; box-shadow: inset 0 12px 0 #fff;
+}
+.pet-world-bath .pet-visual > img{ animation: bath-bob .75s ease-in-out infinite alternate; }
+@keyframes sleepy-sway { from { transform: rotate(-2deg) translateY(7px); } to { transform: rotate(2deg) translateY(9px); } }
+@keyframes sleep-letters { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: translateY(-7px); } }
+@keyframes bath-bob { from { transform: translateY(5px) rotate(-1deg); } to { transform: translateY(9px) rotate(1deg); } }
+@keyframes bath-bubbles { from { opacity: .45; transform: translateY(12px); } to { opacity: 1; transform: translateY(-5px); } }
+
+@media (max-width: 1100px) and (min-width: 851px){
+  .pet-room-v2{}
+}
+
+/* Corrections verified against Playwright screenshots. */
+.pet-room-v2 .pet-status{
+  left: auto; right: 220px; top: 78px; bottom: auto;
+  transform: none; width: 165px;
+}
+
+@media (max-width: 850px){
+  .pet-room-v2 .pet-status{ right: 12px; top: 82px; bottom: auto !important; width: 145px; }
+}
+
+/* Keep the final activity artwork above all legacy scene rules. */
+.pet-room-v2 .pet-status{ display: none !important; }
+.pet-world-sleep .pet-visual::after{
+  left: -48px !important; right: -48px !important; bottom: -26px !important; height: 164px !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background: url('/assets/cat-bed.png') center bottom / contain no-repeat !important;
+  clip-path: inset(55% 0 0 0);
+}
+.sleep-bed-back{
+  position: absolute; z-index: 0; left: 50%; bottom: 15px; width: 356px; height: 164px;
+  transform: translateX(-50%); pointer-events: none;
+  background: url('/assets/cat-bed.png') center bottom / contain no-repeat;
+}
+.pet-world-sleep .pet-visual > img{ position: relative; z-index: 2; }
+.pet-world-sleep .pet-visual > img{ content: url('/assets/cat-sleep.png'); }
+.pet-world-sleep .sleep-eyes{ display: none; }
+.sleep-eyes{ position: absolute; z-index: 10; left: 50%; top: 68px; width: 98px; height: 28px; transform: translateX(-50%); pointer-events: none; }
+.sleep-eyes i{ position: absolute; top: -5px; width: 40px; height: 29px; background: radial-gradient(ellipse at 50% 68%,#9a8986 0 55%,#8a7978 72%,transparent 74%); border-top: 6px solid #332b2a; border-radius: 50% 50% 44% 44%; filter: drop-shadow(0 2px 0 #efb8b0); }
+.sleep-eyes i:first-child{ left: 5px; transform: rotate(5deg); }
+.sleep-eyes i:last-child{ right: 5px; transform: rotate(-5deg); }
+
+/* Real local-time view outside Mruczek's window; sleep always switches it to night. */
+.pet-room-v2 > .room-window{ overflow: hidden; isolation: isolate; font-size: 0; transition: background .5s ease, box-shadow .5s ease; }
+.pet-room-v2 > .room-window::before{ position: relative; z-index: 2; font-size: 39px; line-height: 1; }
+.pet-time-day .pet-room-v2 > .room-window{ background: linear-gradient(#82c9f7,#d7f1ff); }
+.pet-time-day .pet-room-v2 > .room-window::before{ content: '☀️'; filter: drop-shadow(0 3px 4px #e9a72b66); }
+.pet-time-night .pet-room-v2 > .room-window{ background: radial-gradient(circle at 22% 24%,#fff 0 2px,transparent 3px),radial-gradient(circle at 76% 18%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 72% 72%,#fff 0 2px,transparent 3px),linear-gradient(#17294f,#455c91); box-shadow: 0 5px 12px #17294f55,inset 0 0 24px #0e193c66; }
+.pet-time-night .pet-room-v2 > .room-window::before{ content: '🌙'; filter: drop-shadow(0 3px 5px #fff3a866); }
+.pet-world-bath .pet-visual::after{
+  left: -56px !important; right: -56px !important; bottom: -31px !important; height: 170px !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background: url('/assets/cat-bath.png') center bottom / contain no-repeat !important;
+}
+.pet-world-bath .pet-visual::before{ content: '○  ◌   ○  ◦' !important; }
+
+@media (max-width: 850px){
+  .pet-world-sleep .pet-visual::after{ left: -34px !important; right: -34px !important; height: 140px !important; }
+  .pet-world-bath .pet-visual::after{ left: -40px !important; right: -40px !important; height: 145px !important; }
+  .sleep-bed-back{ width: 300px; height: 140px; bottom: 12px; }
+  .sleep-eyes{ top: 55px; transform: translateX(-50%) scale(.82); }
+}
+
+/* Final verified sizing and placement for expanded furniture and new rewards. */
+@media(min-width:1101px){
+  .pet-room-v2 {}
+}
+.pet-visual:has(.pet-color-pink)>img{ filter:sepia(1) saturate(5) hue-rotate(285deg) brightness(1.08) drop-shadow(0 12px 8px #574a3c33) !important; }
+.pet-visual:has(.pet-color-blue)>img{ filter:sepia(1) saturate(4.5) hue-rotate(155deg) brightness(1.06) drop-shadow(0 12px 8px #574a3c33) !important; }
+.assistant-visual:has(.pet-color-pink)>img{ filter:sepia(1) saturate(5) hue-rotate(285deg) brightness(1.08) !important; }
+.assistant-visual:has(.pet-color-blue)>img{ filter:sepia(1) saturate(4.5) hue-rotate(155deg) brightness(1.06) !important; }
+
+/* Multicolour sprays use the cat silhouette as a mask. */
+.pet-color-rainbow,.pet-color-purple-pink{ display:block; position:absolute; inset:0; z-index:3; pointer-events:none; -webkit-mask:url('/assets/cat.png') center/contain no-repeat; mask:url('/assets/cat.png') center/contain no-repeat; mix-blend-mode:color; opacity:.58; }
+.pet-color-rainbow{ background:linear-gradient(135deg,#ff5b78 5%,#ffcf4f 25%,#5dde91 45%,#5eb8ff 65%,#9c6cff 82%,#ff70c5); }
+.pet-color-purple-pink{ background:linear-gradient(135deg,#ff79bd 5%,#d94fa9 45%,#7655dc 78%,#ad75ff); }
+.pet-visual:has(.pet-color-rainbow)>img,.pet-visual:has(.pet-color-purple-pink)>img{ filter:contrast(1.22) saturate(1.25) drop-shadow(0 12px 8px #574a3c33) !important; }
+.assistant-visual:has(.pet-color-rainbow)>img,.assistant-visual:has(.pet-color-purple-pink)>img{ filter:contrast(1.22) saturate(1.25) !important; }
+.duplicate-warning{ margin:14px 0; padding:12px 14px; border:1px solid #efb0a6; border-radius:11px; background:#fff0ed; color:#9a3d32; }
+.listening-speaker{ display:grid; place-items:center; gap:12px; width:190px; height:190px; margin:28px auto; border:0; border-radius:50%; background:linear-gradient(145deg,#6e61da,#9589ea); color:#fff; box-shadow:0 15px 35px #6256ca44; }
+.listening-speaker span{ font-weight:700; font-size:13px; }.listening-speaker:hover{ transform:translateY(-3px); }
+.study-scope{ display:flex; align-items:center; gap:18px; margin:-12px 0 26px; padding:16px 20px; border:1px solid #e4ded7; border-radius:16px; background:#fff; box-shadow:0 6px 18px #4e456414; }.study-scope>div{display:grid;gap:3px}.study-scope b{font-family:Fredoka}.study-scope select{min-width:230px;margin-left:auto;border:1px solid #d9d3ca;border-radius:10px;padding:10px;background:#fff}.study-scope>span{min-width:70px;color:#746d7c;font-size:13px;font-weight:700}@media(max-width:600px){.study-scope{align-items:stretch;flex-direction:column;gap:9px}.study-scope select{width:100%;margin:0}.study-scope>span{min-width:0}}
+.pet-world:not(.pet-world-sleep):not(.pet-world-bath):not(.pet-world-eating) .pet-visual>img{animation:pet-idle 7s ease-in-out infinite;transform-origin:50% 92%}.pet-world-eating .pet-visual>img{animation:pet-nibble .5s ease-in-out 3;transform-origin:50% 92%}.bath-tools{display:flex;gap:8px;margin-left:12px}.bath-tools button{border:1px solid #9ed8e8;border-radius:12px;padding:10px 14px;background:#eefbff;color:#36788c;font-weight:700}.bath-tool-soap .pet-visual::before{content:'🧴';font-size:48px;position:absolute;z-index:12;right:-34px;top:5px;animation:pour-soap 1.1s ease-in-out}.bath-tool-sponge .pet-visual::before{content:'🧽';font-size:46px;position:absolute;z-index:12;right:12px;top:82px;animation:scrub 1.1s ease-in-out}@keyframes pet-idle{0%{transform:translateY(0) rotate(-.5deg)}18%{transform:translateY(-4px) rotate(.5deg)}36%{transform:translateY(0) rotate(-.5deg)}44%{transform:translateY(-3px) rotate(2.2deg)}50%{transform:translateY(-1px) rotate(-2.2deg)}56%{transform:translateY(-3px) rotate(1.6deg)}62%{transform:translateY(0) rotate(-.5deg)}80%{transform:translateY(-4px) rotate(.5deg)}100%{transform:translateY(0) rotate(-.5deg)}}@keyframes pet-nibble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(5px) rotate(-1.8deg)}50%{transform:translateY(1px) rotate(0)}75%{transform:translateY(5px) rotate(1.8deg)}}@keyframes pour-soap{0%{transform:translate(30px,-20px) rotate(0);opacity:0}35%{opacity:1}100%{transform:translate(-45px,60px) rotate(-55deg);opacity:0}}@keyframes scrub{0%,100%{transform:translateX(-20px) rotate(-10deg)}50%{transform:translateX(25px) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.pet-visual>img,.pet-visual::before,.pet-snack{animation:none!important}}
+
+/* Eating: the treat shrinks away near the muzzle instead of a drawn mouth. */
+.pet-visual{ cursor: pointer; }
+.pet-snack{
+  position: absolute; z-index: 11; left: 50%; top: 92px; font-size: 46px; pointer-events: none;
+  animation: snack-bite 1.5s ease-in forwards;
+}
+@keyframes snack-bite{
+  0%{ opacity: 0; transform: translate(-50%,-28px) scale(1.15); }
+  18%{ opacity: 1; transform: translate(-50%,0) scale(1); }
+  70%{ opacity: 1; transform: translate(-50%,6px) scale(.55); }
+  100%{ opacity: 0; transform: translate(-50%,10px) scale(.15); }
+}
+
+/* Petting, triggered by clicking the cat. */
+.pet-stage.pet-petting .pet-visual > img{ animation: pet-wiggle .7s ease-in-out !important; transform-origin: 50% 92%; }
+@keyframes pet-wiggle{
+  0%,100%{ transform: rotate(0) translateY(0); }
+  20%{ transform: rotate(-7deg) translateY(-5px); }
+  45%{ transform: rotate(6deg) translateY(-7px); }
+  70%{ transform: rotate(-3deg) translateY(-2px); }
+}
+
+/* The room follows the current scene: tiled bathroom, bedroom at night. */
+.pet-world-bath .pet-room-v2{
+  background:
+    linear-gradient(#ffffff45 1px,transparent 1px) 0 0/54px 54px,
+    linear-gradient(90deg,#ffffff45 1px,transparent 1px) 0 0/54px 54px,
+    linear-gradient(#e2f6fc 0 65%,#a9dcec 65%);
+  box-shadow: inset 0 -12px 0 #8ac6da;
+}
+.pet-world-bath .pet-room-v2::after{ background: #7cbfd3; }
+.pet-world-bath .pet-room-v2 .room-window{ background: linear-gradient(#cfeef8,#eafaff); }
+.pet-world-sleep .pet-room-v2{
+  background:
+    radial-gradient(circle at 16% 18%,#ffffff30 0 2.5px,transparent 3.5px),
+    radial-gradient(circle at 68% 12%,#ffffff26 0 2px,transparent 3px),
+    radial-gradient(circle at 88% 30%,#ffffff2b 0 2px,transparent 3px),
+    linear-gradient(#3c3f6d 0 65%,#5a4a6d 65%);
+  box-shadow: inset 0 -12px 0 #4a3d5c, inset 0 0 90px #191a3a55;
+}
+.pet-world-sleep .pet-room-v2::after{ background: #33305a; }
+.pet-world-sleep .pet-room-v2 .coin-purse{ background: #4a4675; border-color: #6f68a8; color: #fff3c8; }
+
+/* Additional fur sprays. */
+.pet-visual:has(.pet-color-mint)>img{ filter: sepia(1) saturate(3.2) hue-rotate(75deg) brightness(1.06) drop-shadow(0 12px 8px #574a3c33) !important; }
+.pet-visual:has(.pet-color-orange)>img{ filter: sepia(1) saturate(4.2) hue-rotate(-22deg) brightness(1.04) drop-shadow(0 12px 8px #574a3c33) !important; }
+.pet-visual:has(.pet-color-gold)>img{ filter: sepia(1) saturate(2.8) hue-rotate(-4deg) brightness(1.16) drop-shadow(0 12px 8px #574a3c33) !important; }
+.pet-visual:has(.pet-color-pastel)>img{ filter: sepia(.65) saturate(2) hue-rotate(205deg) brightness(1.14) contrast(.92) drop-shadow(0 12px 8px #574a3c33) !important; }
+.assistant-visual:has(.pet-color-mint)>img{ filter: sepia(1) saturate(3.2) hue-rotate(75deg) brightness(1.06) !important; }
+.assistant-visual:has(.pet-color-orange)>img{ filter: sepia(1) saturate(4.2) hue-rotate(-22deg) brightness(1.04) !important; }
+.assistant-visual:has(.pet-color-gold)>img{ filter: sepia(1) saturate(2.8) hue-rotate(-4deg) brightness(1.16) !important; }
+.assistant-visual:has(.pet-color-pastel)>img{ filter: sepia(.65) saturate(2) hue-rotate(205deg) brightness(1.14) contrast(.92) !important; }
+
+/* Waving paw drawn beside the cat, because the photo itself cannot move. */
+.pet-paw{
+  position: absolute; z-index: 9; right: 34px; top: 112px; width: 32px; height: 58px; pointer-events: none;
+  border-radius: 16px 16px 13px 13px; background: linear-gradient(150deg,#cbc7c3,#a5a19d);
+  box-shadow: inset -5px 0 0 #9c9894, 0 4px 6px #3d383426;
+  transform-origin: 50% 100%; animation: paw-wave .62s ease-in-out 2;
+}
+.pet-paw::before{ content: ''; position: absolute; left: 6px; right: 6px; top: 18px; height: 14px; border-radius: 50%; background: #f0c2c6; }
+.pet-paw::after{ content: ''; position: absolute; left: 5px; top: 6px; width: 7px; height: 8px; border-radius: 50%; background: #f0c2c6; box-shadow: 8px -2px 0 #f0c2c6, 16px 0 0 #f0c2c6; }
+@keyframes paw-wave{ 0%,100%{ transform: rotate(-10deg); } 30%{ transform: rotate(20deg); } 60%{ transform: rotate(-18deg); } }
+
+/* Playing with the ball. */
+.pet-world-play .pet-visual > img{ animation: pet-hop .55s ease-in-out 4; transform-origin: 50% 92%; }
+@keyframes pet-hop{ 0%,100%{ transform: translateY(0) rotate(0); } 40%{ transform: translateY(-17px) rotate(-4deg); } 70%{ transform: translateY(-5px) rotate(3deg); } }
+.play-ball{
+  position: absolute; z-index: 12; left: 50%; bottom: 16px; width: 34px; height: 34px; pointer-events: none;
+  border-radius: 50%; background: radial-gradient(circle at 32% 28%,#eafa86,#bcd93f 68%,#9dbb2f);
+  box-shadow: inset -4px -5px 0 #a6c534, 0 3px 5px #4a4a2a33; animation: ball-bounce .6s ease-in-out 4;
+}
+.play-ball::before,.play-ball::after{ content: ''; position: absolute; inset: 3px; border-radius: 50%; border: 3px solid transparent; border-top-color: #fff; }
+.play-ball::after{ transform: rotate(180deg); }
+@keyframes ball-bounce{
+  0%,100%{ transform: translate(-130px,-4px) rotate(0); }
+  25%{ transform: translate(-62px,-88px) rotate(190deg); }
+  50%{ transform: translate(64px,-6px) rotate(370deg); }
+  75%{ transform: translate(-62px,-88px) rotate(550deg); }
+}
+.fun-meter > i > b{ background: linear-gradient(90deg,#e08c3f,#f3c471) !important; }
+
+/* Furniture bought in the shop. */
+.room-rug{
+  position: absolute; z-index: 1; left: 50%; bottom: 12px; width: 270px; height: 58px; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(var(--rug-light,#f6ddc0),var(--rug-dark,#d9a86f));
+  box-shadow: inset 0 0 0 9px #eac59d, 0 3px 6px #6f523322;
+}
+/*
+ * Scratching post: rope-wrapped pole, a shelf on top and a wooden base. Moved to the left corner —
+ * standing at right 21% it landed in the middle of the decoration row, elbowing the plant and the teddy.
+ */
+.room-scratcher{ position: absolute; z-index: 2; left: 8px; bottom: 28px; width: 62px; height: 116px; }
+.room-scratcher > b{ position: absolute; left: 50%; bottom: 10px; width: 22px; height: 92px; transform: translateX(-50%);
+  background: repeating-linear-gradient(#e0c294 0 7px,#c9a26c 7px 14px); border-radius: 4px; box-shadow: inset -5px 0 0 #b98f57; }
+.room-scratcher > i{ position: absolute; left: 50%; top: 0; width: 54px; height: 13px; transform: translateX(-50%);
+  border-radius: 7px; background: linear-gradient(#b07b45,#8d5f34); box-shadow: 0 3px 0 #79512c; }
+.room-scratcher::after{ content: ''; position: absolute; left: 50%; bottom: 0; width: 60px; height: 14px; transform: translateX(-50%);
+  border-radius: 8px; background: linear-gradient(#b07b45,#8d5f34); box-shadow: 0 3px 6px #4a382733; }
+.room-scratcher::before{ content: ''; position: absolute; right: 2px; top: 13px; width: 14px; height: 14px; border-radius: 50%;
+  background: #e2685f; box-shadow: 0 -11px 0 -5px #8d5f34; }
+
+/*
+ * Floor lamp: a rounded shade with a lit rim underneath, a brass stem and a weighted base. The old one
+ * was a flat trapezoid on a grey stick, which read more like a traffic cone than a lamp.
+ */
+.room-lamp{ position: absolute; z-index: 2; right: 14px; bottom: 26px; width: 74px; height: 164px; }
+.room-lamp > i{ position: absolute; left: 50%; top: 0; width: 70px; height: 50px; transform: translateX(-50%);
+  border-radius: 36px 36px 13px 13px;
+  background: linear-gradient(#fffaf2,#ffd7bd 58%,#f2a9a1);
+  box-shadow: 0 3px 0 #e0938c, 0 20px 42px #ffd9c48f, inset 0 5px 9px #fff; }
+/* The strip of light under the shade is what makes it read as switched on. */
+.room-lamp > i::after{ content: ''; position: absolute; left: 9px; right: 9px; bottom: -5px; height: 9px;
+  border-radius: 50%; background: #fff8ea; box-shadow: 0 7px 24px #ffe3c8dd; }
+.room-lamp > b{ position: absolute; left: 50%; top: 50px; width: 7px; height: 94px; transform: translateX(-50%);
+  border-radius: 4px; background: linear-gradient(90deg,#f4e2d2,#d9b7a4 55%,#b28d7c); }
+.room-lamp::after{ content: ''; position: absolute; left: 50%; bottom: 0; width: 54px; height: 14px; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(ellipse at 38% 28%,#f0d7c6,#c39c8a);
+  box-shadow: 0 4px 9px #3f382f33; }
+
+/* Picture: a frame with a simple landscape. */
+.room-picture{ position: absolute; z-index: 2; left: 31%; top: 26px; width: 84px; height: 66px;
+  border: 7px solid #c08c46; border-radius: 5px; background: linear-gradient(#cdeaff,#eef8ff);
+  box-shadow: inset 0 0 0 2px #f3ddb8, 0 5px 9px #4a3f3326; overflow: hidden; }
+.room-picture > i{ position: absolute; left: -10%; right: -10%; bottom: -18px; height: 42px; border-radius: 50% 50% 0 0;
+  background: linear-gradient(#8fca70,#5da356); }
+.room-picture::after{ content: ''; position: absolute; right: 11px; top: 9px; width: 16px; height: 16px; border-radius: 50%;
+  background: #ffd85e; box-shadow: 0 0 10px #ffd85eaa; }
+@media(max-width:850px){
+  .room-rug{ width: 200px; height: 44px; bottom: 8px; }
+  .room-scratcher{ left: 6px; bottom: 22px; transform: scale(.72); transform-origin: bottom left; }
+  .room-lamp{ right: 6px; bottom: 20px; transform: scale(.7); transform-origin: bottom right; }
+  .room-picture{ left: 26%; top: 14px; transform: scale(.78); transform-origin: top left; }
+  .room-clock{ top: 88px; transform: translateX(-50%) scale(.88); }
+}
+/* Which child is playing, plus a hint when the app runs without the server. */
+.profile-switch{ display: grid; gap: 2px; width: 100%; margin: -28px 0 22px; padding: 11px 14px; border: 1px solid #e4dff6; border-radius: 13px; background: #f6f4ff; color: #4f45a8; font-weight: 700; text-align: left; }
+.profile-switch > small{ font-size: 10px; letter-spacing: .6px; color: #8b84b5; font-weight: 600; }
+/* Sits under the language switch, so it needs its own top gap (a negative one covered the buttons). */
+.offline-note{ display: block; margin: 6px 0 18px; padding: 8px 12px; border-radius: 10px; background: #fff4e2; color: #8a6a2a; font-size: 11px; font-weight: 700; }
+/* The mobile sidebar is a 72px bottom bar — anything extra would cover the navigation. */
+@media(max-width: 850px){
+  .sidebar .profile-switch,
+  .sidebar .offline-note{ display: none; }
+  /* The room and everything inside it (cat, ball, coin purse) must never swallow taps on the menu. */
+  .sidebar{ z-index: 30; }
+}
+/* With several children the card must stay usable on a phone screen. */
+.profile-backdrop > .profile-card{ max-height: 92vh; overflow-y: auto; }
+.profile-list{ display: grid; gap: 9px; margin: 18px 0 6px; max-height: 45vh; overflow-y: auto; }
+.profile-list > button{ border: 1px solid #ddd7cf; border-radius: 13px; padding: 14px; background: #fff; color: #3d3750; font: 600 17px Fredoka, sans-serif; }
+.profile-list > button:hover{ border-color: #675bd3; background: #f6f4ff; color: #4f45a8; }
+.migrate-choice{ display: flex !important; align-items: center; gap: 9px; margin-top: 14px !important; font-weight: 600 !important; font-size: 13px; color: #5f5965; text-align: left; }
+.migrate-choice input{ width: auto !important; margin: 0; }
+
+/* Shop buttons were too small for a child to hit comfortably. */
+.shelf-row article > button:last-child {
+  width: 100%;
+  padding: 12px 14px !important;
+  border-radius: 11px !important;
+  font-size: 15px !important;
+}
+.pet-wardrobe > button {
+  padding: 13px !important;
+}
+
+/* Milkshake mini-game: switch the mixer on, drop in three fruits, watch it shake. */
+.room-mixer > span {
+  font-size: 34px;
+}
+.shake-bar {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  padding: 14px 16px;
+  border: 1px solid #f0c9d9;
+  border-radius: 16px;
+  background: #fff5f9;
+}
+.shake-bar > b {
+  font: 700 13px Fredoka, sans-serif;
+  color: #a1436f;
+  letter-spacing: 0.5px;
+}
+.shake-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: center;
+}
+.shake-choices button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 74px;
+  padding: 9px 4px;
+  border: 2px solid #f1d5e0;
+  border-radius: 13px;
+  background: #fff;
+  color: #6d5560;
+}
+.shake-choices button > span {
+  font-size: 27px;
+}
+.shake-choices button > small {
+  font-size: 10px;
+}
+.shake-choices button.chosen {
+  border-color: #d4568c;
+  background: #ffe9f2;
+  color: #a1436f;
+}
+.mixer-jar {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  width: 108px;
+  height: 92px;
+  padding-bottom: 12px;
+  border: 4px solid #b8c4d4;
+  border-top: 0;
+  border-radius: 8px 8px 22px 22px;
+  background: linear-gradient(#ffffff88, #e9f1f8cc);
+  box-shadow: inset 0 -10px 0 #d9e4ef;
+}
+.mixer-jar > i {
+  font-size: 24px;
+  font-style: normal;
+}
+.blend-button {
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 22px;
+  background: #d4568c;
+  color: #fff;
+  font-weight: 700;
+}
+.extras-label {
+  font: 700 11px Fredoka, sans-serif;
+  letter-spacing: 0.5px;
+  color: #b3728e;
+}
+.shake-extras button {
+  width: 66px;
+}
+
+/* The finished drink waits in the mixer until it is dragged onto the cat. */
+.ready-shake {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  /* Decorations stick out above the cup, so they need room not to hit the label. */
+  margin-top: 22px;
+  cursor: grab;
+}
+.ready-shake:active {
+  cursor: grabbing;
+}
+.ready-shake > small {
+  color: #a1436f;
+  font-size: 10px;
+  font-weight: 700;
+}
+.shake-cup {
+  position: relative;
+  display: block;
+  width: 66px;
+  height: 84px;
+  border: 4px solid #ffffffcc;
+  border-radius: 10px 10px 30px 30px;
+  box-shadow:
+    inset 0 -10px 0 #00000012,
+    0 8px 18px #b2688733;
+  animation: shake-ready 2.2s ease-in-out infinite;
+}
+.shake-cup::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: -9px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff8;
+}
+.shake-straw {
+  position: absolute;
+  left: 34px;
+  top: -34px;
+  width: 12px;
+  height: 58px;
+  transform: rotate(14deg);
+  border-radius: 5px;
+  background: repeating-linear-gradient(180deg, #ff8fb1 0 7px, #fff 7px 14px);
+}
+.shake-extra {
+  position: absolute;
+  font-size: 30px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px #00000022);
+}
+.extra-umbrella {
+  left: -14px;
+  top: -28px;
+  transform: rotate(-18deg);
+}
+.extra-cherry {
+  right: -14px;
+  top: -24px;
+}
+.extra-mint {
+  left: 10px;
+  top: -26px;
+  font-size: 26px;
+}
+.extra-sparkles {
+  right: -14px;
+  bottom: 4px;
+  font-size: 24px;
+}
+@keyframes shake-ready {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+.blend-button:disabled {
+  background: #e6cdd7;
+}
+.pet-world-shake .mixer-jar {
+  animation: jar-shake 0.18s ease-in-out infinite;
+}
+.pet-world-shake .mixer-jar > i {
+  animation: fruit-tumble 0.36s ease-in-out infinite alternate;
+}
+.pet-world-shake .mixer-jar > i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.pet-world-shake .mixer-jar > i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.pet-world-shake .pet-visual > img {
+  animation: pet-hop 0.5s ease-in-out 5;
+  transform-origin: 50% 92%;
+}
+.shake-glass {
+  position: absolute;
+  z-index: 12;
+  right: 26px;
+  bottom: 34px;
+  font-size: 44px;
+  animation: shake-serve 2.4s ease-out;
+}
+@keyframes jar-shake {
+  0%,
+  100% {
+    transform: translate(-2px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate(2px, -3px) rotate(2deg);
+  }
+}
+@keyframes fruit-tumble {
+  from {
+    transform: translateY(0) rotate(-18deg);
+  }
+  to {
+    transform: translateY(-26px) rotate(18deg);
+  }
+}
+@keyframes shake-serve {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mixer-jar,
+  .mixer-jar > i,
+  .shake-glass {
+    animation: none !important;
+  }
+}
+
+/* Hats and glasses used to stay put while the cat moved, because only the photo was animated.
+   Moving the whole visual instead keeps the outfit glued to Mruczek. The sleep and bath scenes
+   stay on the image alone, since their bed and tub are drawn on the container itself. */
+.pet-world:not(.pet-world-sleep):not(.pet-world-bath):not(.pet-world-eating) .pet-visual > img,
+.pet-world-eating .pet-visual > img,
+.pet-world-play .pet-visual > img,
+.pet-world-shake .pet-visual > img,
+.pet-stage.pet-petting .pet-visual > img,
+.pet-happy .pet-visual > img {
+  animation: none !important;
+}
+.pet-world:not(.pet-world-sleep):not(.pet-world-bath):not(.pet-world-eating) .pet-visual {
+  animation: pet-idle 7s ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+.pet-world-eating .pet-visual {
+  animation: pet-nibble 0.5s ease-in-out 3;
+  transform-origin: 50% 92%;
+}
+.pet-world-play .pet-visual,
+.pet-world-shake .pet-visual {
+  animation: pet-hop 0.55s ease-in-out 4;
+  transform-origin: 50% 92%;
+}
+.pet-stage.pet-petting .pet-visual {
+  animation: pet-wiggle 0.7s ease-in-out;
+  transform-origin: 50% 92%;
+}
+.pet-happy .pet-visual {
+  animation: happy-bounce 0.48s ease 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet-visual {
+    animation: none !important;
+  }
+}
+
+/* Shown instead of a blank page when something in the app throws. */
+.crash-screen{ display: grid; justify-items: center; gap: 10px; max-width: 520px; margin: 12vh auto; padding: 34px; text-align: center; border: 1px solid #e7e1da; border-radius: 24px; background: #fff; box-shadow: 0 18px 45px #413e5b12; }
+.crash-screen > div{ font-size: 68px; }
+.crash-screen h1{ margin: 4px 0; font-size: 27px; }
+.crash-screen p{ margin: 0; color: #77717f; line-height: 1.5; }
+.crash-screen button{ margin-top: 12px; border: 0; border-radius: 12px; padding: 13px 20px; background: #675bd3; color: #fff; font-weight: 700; }
+.crash-screen details{ margin-top: 10px; color: #8b8497; font-size: 12px; }
+.crash-screen code{ display: block; margin-top: 6px; word-break: break-word; }
+
+/* Reminder bar shown when the last backup is over a week old. */
+.backup-reminder{ display: flex; align-items: center; gap: 14px; margin: 0 0 22px; padding: 14px 18px; border: 1px solid #f0d79a; border-radius: 16px; background: #fff8e6; color: #6d5620; }
+.backup-reminder > span{ font-size: 26px; }
+.backup-reminder > p{ flex: 1; margin: 0; font-size: 14px; line-height: 1.45; }
+.backup-reminder > button{ border: 0; border-radius: 11px; padding: 10px 16px; background: #675bd3; color: #fff; font-weight: 700; }
+.backup-reminder > .reminder-close{ background: transparent; color: #9c8a63; padding: 6px 10px; font-size: 16px; }
+
+/* Snapshot list: one click back to yesterday's state. */
+.snapshot-list{ display: grid; gap: 8px; margin-top: 16px; }
+.snapshot-list > b{ font-size: 12px; letter-spacing: 1px; color: #8b8497; }
+.snapshot-list > button{ border: 1px solid #ddd7cf; border-radius: 11px; padding: 10px 13px; background: #fff; color: #55505c; font-size: 13px; text-align: left; }
+.snapshot-list > button:hover{ border-color: #675bd3; color: #4f45a8; }
+.folder-button{ background: #eef7f1 !important; color: #2f7150 !important; }
+
+/* Backup and restore buttons in Settings. */
+.backup-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0 6px; }
+.backup-actions > .upload{ display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 12px 18px !important; border-radius: 12px; background: #f3f1fb; color: #5e52c6; font-weight: 700 !important; cursor: pointer; }
+.backup-actions > .upload input{ display: none; }
+
+/* Reset confirmation in Settings. */
+.reset-confirm{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.reset-yes{ background: #cf4d42 !important; }
+.reset-no{ background: #eceaf4 !important; color: #4b4655 !important; }
+
+/* At night the furniture dims and the lamp glows stronger. */
+.pet-world-sleep .room-picture,.pet-world-sleep .room-scratcher,.pet-world-sleep .room-rug,.pet-world-sleep .room-plant{ filter: brightness(.72) saturate(.85); }
+.pet-world-sleep .room-lamp > i{ box-shadow: 0 18px 46px #ffd489cc; }
+@media(prefers-reduced-motion:reduce){ .pet-paw,.play-ball{ animation: none !important; } }
+
+.profile-backdrop{ position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:20px; background:#29253dbd; backdrop-filter:blur(7px); }
+.profile-card{ width:min(440px,100%); padding:34px; border-radius:26px; background:#fff; box-shadow:0 28px 80px #17142666; text-align:center; }
+.profile-card>div{ font-size:64px; }.profile-card h2{margin:8px 0}.profile-card p{color:#77717f;line-height:1.5}.profile-card label{display:block;text-align:left;font-weight:700;margin:22px 0 7px}.profile-card input,.settings-card input{width:100%;max-width:460px;border:1px solid #d9d3ca;border-radius:11px;padding:13px;outline:none}.profile-card input:focus,.settings-card input:focus{border-color:#675bd3;box-shadow:0 0 0 3px #675bd31c}.profile-card button{width:100%;margin-top:18px;border:0;border-radius:12px;padding:13px;background:#675bd3;color:#fff;font-weight:700}.profile-card button:disabled{opacity:.4;cursor:not-allowed}.settings-list{display:grid;gap:18px}.settings-card input{margin-top:8px}
+
+/* Edit button sits next to the delete one on every flashcard. */
+.word-card > .edit {
+  position: absolute;
+  right: 46px;
+  top: 12px;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px;
+  background: #fff;
+  color: #8b84a8;
+}
+.word-card > .edit:hover {
+  color: #5f54c9;
+  background: #f2f0fd;
+}
+
+/* Matching game: Polish on the left, English shuffled on the right. */
+.pairs-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.pairs-column {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.pairs-column button {
+  min-height: 64px;
+  border: 2px solid #ded9e6;
+  border-radius: 16px;
+  padding: 16px 20px;
+  background: #fff;
+  color: #3a3549;
+  font: 600 23px Fredoka, sans-serif;
+  text-align: left;
+  box-shadow: 0 4px 12px #4e456414;
+  transition: 0.12s;
+}
+.pairs-column button:hover:not(:disabled) {
+  border-color: #6b5fd2;
+  background: #f4f2fd;
+}
+.pairs-column button.picked {
+  border-color: #6b5fd2;
+  background: #eeebff;
+  color: #4f45a8;
+}
+.pairs-column button.wrong {
+  border-color: #dc6258;
+  background: #ffe0dc;
+  color: #9f302a;
+  animation: wrong-shake 0.28s ease;
+}
+.pairs-column button.matched {
+  border-color: #45a66a;
+  background: #dcf6e5;
+  color: #247344;
+  opacity: 0.75;
+}
+.pairs-hint {
+  margin-top: 18px;
+  color: #8b8497;
+  text-align: center;
+  font-size: 13px;
+}
+@media (max-width: 620px) {
+  .pairs-column button {
+    min-height: 52px;
+    padding: 12px 13px;
+    font-size: 17px;
+  }
+  .pairs-columns {
+    gap: 12px;
+  }
+}
+
+/* Bought decorations: two hang on the wall, the rest stand in one row on the floor. */
+/*
+ * Above the lamp, the post and the cat's stage. The row sits low on the floor, below the bottom edge
+ * of the cat's picture, so nothing of it is drawn over the cat — this only settles who takes a click.
+ */
+.room-decor-row {
+  position: absolute;
+  z-index: 4;
+  /*
+   * Runs between the left corner (post and plant) and the lamp on the right. Fixed pixels rather than
+   * percentages, because all three neighbours are fixed-width objects — a percentage either overlapped
+   * them in a narrow room or left a gap in a wide one.
+   */
+  left: 210px;
+  right: 96px;
+  /* Just clear of the name badge above: the badge starts 36px up, the tallest item here reaches 36px. */
+  bottom: 14px;
+  /* Lets the items size themselves against the row instead of the viewport; see the font-size below. */
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 4px;
+  pointer-events: none;
+}
+.room-decor {
+  font-size: clamp(30px, 4.4vw, 50px);
+  line-height: 1;
+  filter: drop-shadow(0 5px 4px #5c4a3a2e);
+}
+.room-decor-wall {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+/*
+ * A real wall clock, drawn in CSS instead of the 🕰️ emoji: rim, face, a dotted tick ring and two hands
+ * that follow the room's own clock. It used to hang on the window; the top strip of wall is taken by
+ * the window, the picture and the coin badge, so it sits on the free wall below the window.
+ */
+.room-clock {
+  position: absolute;
+  z-index: 2;
+  /*
+   * Centred on the wall, above the cat's head. Both the clock and the cat are centred, so they stay
+   * lined up at every room width. This height clears the picture hanging to its left.
+   */
+  left: 50%;
+  top: 96px;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 4px solid #8d5f34;
+  border-radius: 50%;
+  cursor: pointer;
+  background: linear-gradient(#fffaf0, #f4e3c8);
+  box-shadow:
+    0 5px 10px #4a382740,
+    inset 0 -4px 7px #dcc09aaa;
+}
+/*
+ * Bigger, and hung level with the picture, once the room is wide enough. The picture's frame runs from
+ * 26px to 106px, so its middle is at 66px, and 29px + half of this 74px clock lands on exactly that.
+ * It only fits at this width: the clock is centred while the picture sits at 31% and the balloon hangs
+ * 124px off the right edge, so in a narrower room this height would collide with both. Below that the
+ * lower position is the safe one — and it also keeps the clock clear of anything on the cat's head.
+ */
+@media (min-width: 1600px) {
+  .room-clock {
+    top: 29px;
+    width: 64px;
+    height: 64px;
+    border-width: 5px;
+  }
+}
+.room-clock:hover {
+  filter: brightness(1.05);
+}
+.room-clock:active {
+  filter: brightness(0.96);
+}
+/* The dotted ring stands in for the twelve tick marks. */
+.room-clock::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 2px dotted #cdaf87;
+  border-radius: 50%;
+  pointer-events: none;
+}
+/* The pin the hands turn on. */
+.room-clock::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #5b4630;
+}
+.room-clock > i,
+.room-clock > b {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  border-radius: 2px;
+  /* Rotation comes from the component, so the pivot has to be the bottom of the hand. */
+  transform-origin: 50% 100%;
+}
+.room-clock > i {
+  width: 3px;
+  height: 11px;
+  margin-left: -1.5px;
+  background: #5b4630;
+}
+.room-clock > b {
+  width: 2px;
+  height: 17px;
+  margin-left: -1px;
+  background: #8a6c4a;
+}
+/* Bigger again, and far enough left that neither the coin badge nor the picture sits on it. */
+.room-decor-wall.decor-balloons {
+  right: 124px;
+  top: 0;
+  font-size: clamp(54px, 7vw, 88px);
+}
+@media (max-width: 850px) {
+  /*
+   * The narrow wall has no free slot for the bigger balloon: the window, the picture and the coin
+   * badge already fill the top strip, so here it keeps its original size.
+   */
+  .room-decor-wall.decor-balloons {
+    right: 108px;
+    font-size: clamp(30px, 4.4vw, 50px);
+  }
+  /*
+   * On a narrow screen the closet and the fridge move inside the room and cover the whole floor, so
+   * there is no floor left to stand on: the row moves up onto the free strip above them instead, and
+   * spans the full width, because nothing else is at that height. It used to be parked behind the
+   * furniture, which hid every item and made them impossible to click.
+   *
+   * This override has to live below the base rule, not in the earlier furniture media query — same
+   * specificity, so the last one in the file wins and a higher-up override is simply ignored.
+   */
+  .room-decor-row {
+    left: 12px;
+    right: 12px;
+    bottom: 240px;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+/* The cat sips the very cup the child mixed, not a generic emoji. */
+.pet-snack-shake {
+  top: 84px;
+  font-size: 0;
+}
+.pet-snack-shake .shake-cup {
+  width: 46px;
+  height: 58px;
+  border-width: 3px;
+  animation: none;
+}
+.pet-snack-shake .shake-straw {
+  left: 22px;
+  top: -22px;
+  width: 8px;
+  height: 38px;
+}
+.pet-snack-shake .shake-extra {
+  font-size: 20px;
+}
+
+/*
+ * Every decoration is a button, so it needs no button chrome of its own. They used to be `disabled`,
+ * which made the browser grey out the label — and colour emoji inherit that transparency, so the
+ * whole shelf looked washed out. Nothing is disabled any more.
+ */
+.room-decor {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+/* Only the floor items need it (the aquarium hangs a bubble off ::after); the wall ones must stay absolute. */
+.room-decor-row .room-decor {
+  position: relative;
+  /*
+   * Sized against the row, not the viewport (cqw, not vw). With vw the icons stayed large while the room
+   * itself shrank, and the last one slid out past the wall.
+   *
+   * The middle term handles the other way of running out of room: too many toys rather than too little
+   * wall. At a tenth of the row each, ten toys already fill it edge to edge, and there are more than ten
+   * to buy - so past that the icons divide the row between them instead. `--decor-count` is written on
+   * the row by App.tsx.
+   *
+   * The share is 60% of the row rather than 100 because an emoji is not as wide as its font size: it
+   * measures 1.37 times that, and the gaps want their part too. Dividing by the count alone still
+   * overflowed by a third.
+   *
+   * There is deliberately no lower bound. A minimum size is what made the row stick out of the wall in
+   * the first place: it wins over the shrinking and the extra toys have to go somewhere.
+   */
+  font-size: min(var(--decor-size, 10cqw), calc(60cqw / var(--decor-count, 8)), var(--decor-max, 38px));
+}
+.decor-clickable {
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.15s;
+}
+.decor-clickable:hover {
+  transform: translateY(-6px) scale(1.08);
+}
+.decor-clickable:active {
+  transform: translateY(-2px) scale(0.97);
+}
+/*
+ * The lamp and the scratching post are drawn in CSS: keep the geometry, drop the button chrome.
+ * Both are tall, mostly transparent boxes standing in front of the decoration row, so the box itself
+ * used to swallow clicks meant for the items behind it. Only the drawn parts take a click now.
+ */
+.room-fixture-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: none;
+}
+.room-fixture-button > i,
+.room-fixture-button > b {
+  pointer-events: auto;
+}
+/*
+ * The post reaches into the transparent corner of the cat's picture, which would swallow the click,
+ * so on a wide screen it sits above the stage. On a narrow screen the fridge moves onto the same spot
+ * and has to stay in front of it, hence the breakpoint rather than a flat value.
+ */
+@media (min-width: 851px) {
+  .room-scratcher {
+    z-index: 3;
+  }
+}
+.room-fixture-button:hover {
+  filter: brightness(1.07);
+}
+.room-fixture-button:active {
+  filter: brightness(0.94);
+}
+
+/* The cat holds the guitar and music notes drift upwards. */
+.pet-world-guitar .pet-visual::after {
+  content: '🎸';
+  position: absolute;
+  z-index: 9;
+  left: 50%;
+  bottom: 6px;
+  font-size: 76px;
+  transform: translateX(-50%) rotate(-12deg);
+  animation: guitar-strum 0.5s ease-in-out infinite alternate;
+}
+.pet-world-guitar .pet-visual::before {
+  content: '🎵 🎶';
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  top: 10px;
+  font-size: 26px;
+  letter-spacing: 10px;
+  transform: translateX(-40%);
+  animation: notes-float 1.3s ease-out infinite;
+}
+.toy-out {
+  position: absolute;
+  z-index: 11;
+  left: 50%;
+  top: 70px;
+  font-size: 44px;
+  transform: translateX(-50%);
+  animation: toy-pop 2.2s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes guitar-strum {
+  from {
+    transform: translateX(-50%) rotate(-12deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(-6deg) translateY(-4px);
+  }
+}
+@keyframes notes-float {
+  0% {
+    opacity: 0;
+    transform: translate(-40%, 12px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-30%, -34px);
+  }
+}
+@keyframes toy-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 26px) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.9);
+  }
+}
+
+/*
+ * Fish: inside a 40px emoji nobody can see them swim, so clicking the tank sends a few fish across
+ * the room instead. They only cross the wall part, above the floor line.
+ */
+.fish-show {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 62%;
+  pointer-events: none;
+}
+.fish-show > span {
+  position: absolute;
+  left: -12%;
+  font-size: clamp(28px, 3.6vw, 44px);
+  /* The emoji faces left, so it has to be flipped to swim the way it is going. */
+  transform: scaleX(-1);
+  filter: drop-shadow(0 4px 6px #35506a2e);
+  animation: fish-swim 2.8s linear forwards;
+}
+.fish-show .fish-lane-1 {
+  top: 10%;
+  animation-duration: 2.4s;
+}
+.fish-show .fish-lane-2 {
+  top: 33%;
+  animation-delay: 0.35s;
+  animation-duration: 3s;
+}
+.fish-show .fish-lane-3 {
+  top: 58%;
+  animation-delay: 0.7s;
+  animation-duration: 2.6s;
+}
+.fish-show .fish-lane-4 {
+  top: 21%;
+  animation-delay: 1.05s;
+  animation-duration: 3.2s;
+}
+@keyframes fish-swim {
+  0% {
+    left: -12%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    left: 104%;
+    opacity: 0;
+  }
+}
+
+/* Aquarium: the tank rocks and a bubble keeps rising out of it. */
+.pet-world-aquarium .decor-aquarium {
+  animation: tank-rock 0.9s ease-in-out infinite alternate;
+}
+.pet-world-aquarium .decor-aquarium::after {
+  content: '🫧';
+  position: absolute;
+  left: 52%;
+  bottom: 58%;
+  font-size: 19px;
+  animation: tank-bubble 1.3s ease-out infinite;
+}
+@keyframes tank-rock {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg) translateY(-3px);
+  }
+}
+@keyframes tank-bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.5);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1);
+  }
+}
+
+/* Teddy bear: it moves onto the cat and rocks in the hug. */
+.pet-world-teddy .pet-visual::after {
+  content: '🧸';
+  position: absolute;
+  z-index: 9;
+  left: 53%;
+  bottom: 24px;
+  font-size: 62px;
+  transform: translateX(-50%);
+  animation: teddy-rock 0.75s ease-in-out infinite alternate;
+}
+@keyframes teddy-rock {
+  from {
+    transform: translateX(-50%) rotate(-7deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(7deg) translateY(-5px);
+  }
+}
+
+/* Balloon: it drifts up off the wall, pops, and a fresh one is back on the string. */
+.pet-world-balloon .room-decor-wall.decor-balloons {
+  animation: balloon-fly 2s ease-in forwards;
+}
+@keyframes balloon-fly {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-118px) scale(1.04);
+  }
+  76% {
+    opacity: 1;
+    transform: translateY(-124px) scale(1.4);
+  }
+  84% {
+    opacity: 0;
+    transform: translateY(-124px) scale(0.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Reading: an open book by the cat and the word it just said out loud. */
+.pet-world-reading .pet-visual::after {
+  content: '📖';
+  position: absolute;
+  z-index: 9;
+  left: 50%;
+  bottom: 16px;
+  font-size: 56px;
+  transform: translateX(-50%);
+  animation: book-tilt 1s ease-in-out infinite alternate;
+}
+@keyframes book-tilt {
+  from {
+    transform: translateX(-50%) rotate(-4deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(4deg);
+  }
+}
+/*
+ * Beside the cat, on the fridge side of the room — over its face the caption covered the very thing the
+ * child is looking at. It is measured against the room, not the cat: the cat is a fixed-width picture,
+ * so a box anchored to it had no width to grow into and the text came out one word per line.
+ */
+.book-word {
+  position: absolute;
+  z-index: 12;
+  left: 74%;
+  right: 8px;
+  top: 30%;
+  padding: 7px 14px;
+  border-radius: 15px;
+  background: #fffdf6;
+  box-shadow: 0 4px 12px #6f523333;
+  font-size: 18px;
+  font-weight: 800;
+  color: #4b3a2a;
+  text-align: center;
+  pointer-events: none;
+  animation: word-pop 0.35s ease-out;
+}
+/* The clock bubble carries two forms at once ("10:45 · It's quarter to eleven"), so it wraps. */
+.clock-word {
+  font-size: 15px;
+  line-height: 1.35;
+}
+@keyframes word-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Scratching post: the pole shakes and a paw swipes at it. The pole is animated rather than the
+   whole post, because on mobile the post itself carries a scale() that a transform would wipe out. */
+.pet-world-scratch .room-scratcher > b {
+  animation: post-shake 0.17s linear infinite;
+}
+.pet-world-scratch .pet-visual::after {
+  content: '🐾';
+  position: absolute;
+  z-index: 9;
+  right: 6px;
+  bottom: 58px;
+  font-size: 38px;
+  animation: claw-swipe 0.5s ease-out infinite;
+}
+@keyframes post-shake {
+  0%,
+  100% {
+    transform: translateX(-50%);
+  }
+  50% {
+    transform: translateX(calc(-50% + 3px));
+  }
+}
+@keyframes claw-swipe {
+  0% {
+    opacity: 0;
+    transform: translate(10px, 8px) rotate(-18deg);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-14px, -12px) rotate(12deg);
+  }
+}
+
+/* Lights out: the whole room dims and the lamp shade is the one warm spot left. */
+.pet-time-night .pet-room-v2 {
+  filter: brightness(0.88) saturate(0.95);
+}
+.pet-time-night .room-lamp > i {
+  box-shadow: 0 18px 46px #ffd489cc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-world-aquarium .decor-aquarium,
+  .pet-world-aquarium .decor-aquarium::after,
+  .pet-world-teddy .pet-visual::after,
+  .pet-world-balloon .room-decor-wall.decor-balloons,
+  .pet-world-reading .pet-visual::after,
+  .pet-world-scratch .room-scratcher > b,
+  .pet-world-scratch .pet-visual::after {
+    animation: none !important;
+  }
+}
+
+/* The cat's stage is a wide invisible box; without this it swallowed clicks aimed at the
+   decorations behind it. Drops still work, because events bubble up from the cat itself. */
+.pet-stage {
+  pointer-events: none;
+}
+/*
+ * The name badge is deliberately left out: it is only a label (it doubles as the "drop it here" hint),
+ * and as a hit target it is a wide box sitting right where the decorations are, so it swallowed their
+ * clicks. Dragging still works — the child drops onto the cat, which is the target the hint points at.
+ */
+.pet-stage .pet-visual,
+.pet-stage .pet-reaction {
+  pointer-events: auto;
+}
+
+/*
+ * Wall and floor are bought separately, so neither can own the room's gradient. The room composes
+ * them from custom properties instead: wall colour, an optional pattern layer, floor colour. The first
+ * layer is transparent above the floor line and floor-coloured below it, which stops a wall pattern
+ * from running onto the floor.
+ *
+ * The :not() guards leave the bath and bedroom scenes in charge of the room while they are running.
+ */
+.pet-world:not(.pet-world-sleep):not(.pet-world-bath) .pet-room-v2 {
+  background-image:
+    linear-gradient(transparent 0 var(--floor-line, 65%), var(--floor-colour, #e8cda3) var(--floor-line, 65%)),
+    var(--wall-pattern, none),
+    linear-gradient(var(--wall-colour, #dceeff) 0 var(--floor-line, 65%), var(--floor-colour, #e8cda3) var(--floor-line, 65%));
+  background-size: auto, var(--wall-pattern-size, auto), auto;
+  box-shadow: inset 0 -12px 0 var(--floor-edge, #d0b184);
+}
+
+.wall-mint {
+  --wall-colour: #d5f2e3;
+}
+.wall-pink {
+  --wall-colour: #ffdeeb;
+}
+
+.floor-oak {
+  --floor-colour: #f0d3a4;
+  --floor-edge: #d9b478;
+}
+.floor-grey {
+  --floor-colour: #d3ccc4;
+  --floor-edge: #b0a79d;
+}
+.floor-mint {
+  --floor-colour: #c6e3d2;
+  --floor-edge: #a0c5b0;
+}
+.floor-pink {
+  --floor-colour: #f3d2dd;
+  --floor-edge: #d3a8b6;
+}
+.floor-blue {
+  --floor-colour: #c6d9ee;
+  --floor-edge: #a1bad4;
+}
+
+/* Rug colours feed the same radial gradient the plain rug already used. */
+.rug-red {
+  --rug-light: #ffc0b9;
+  --rug-dark: #e2685f;
+}
+.rug-blue {
+  --rug-light: #c8dff5;
+  --rug-dark: #6f9fd0;
+}
+.rug-mint {
+  --rug-light: #d0f0dd;
+  --rug-dark: #79bf99;
+}
+.rug-violet {
+  --rug-light: #e2d8f8;
+  --rug-dark: #9a86d4;
+}
+.rug-sun {
+  --rug-light: #fff0b8;
+  --rug-dark: #f0c04e;
+}
+
+/*
+ * One swatch style for both places a surface shows up: the shop tile and the closet strip. The shop
+ * draws the real pattern in miniature, so the child sees what they are paying for.
+ */
+.swatch {
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  box-shadow:
+    inset 0 0 0 2px #ffffffaa,
+    0 2px 5px #6f523333;
+}
+.swatch.wall-mint {
+  background: #d5f2e3;
+}
+.swatch.wall-pink {
+  background: #ffdeeb;
+}
+.swatch.swatch.swatch.swatch.swatch.floor-oak {
+  background: #f0d3a4;
+}
+.swatch.floor-grey {
+  background: #d3ccc4;
+}
+.swatch.floor-mint {
+  background: #c6e3d2;
+}
+.swatch.floor-pink {
+  background: #f3d2dd;
+}
+.swatch.floor-blue {
+  background: #c6d9ee;
+}
+.swatch.rug-red {
+  background: radial-gradient(#ffc0b9, #e2685f);
+}
+.swatch.rug-blue {
+  background: radial-gradient(#c8dff5, #6f9fd0);
+}
+.swatch.rug-mint {
+  background: radial-gradient(#d0f0dd, #79bf99);
+}
+.swatch.rug-violet {
+  background: radial-gradient(#e2d8f8, #9a86d4);
+}
+.swatch.rug-sun {
+  background: radial-gradient(#fff0b8, #f0c04e);
+}
+/* Rugs are round, so their swatch is too — it tells the three groups apart at a glance. */
+.swatch[class*='rug-'] {
+  border-radius: 50%;
+}
+
+/* Bought surfaces sit at the top of the closet, so changing them needs no trip to the shop. */
+.closet-surfaces {
+  margin: 0 0 9px;
+}
+.closet-surfaces > b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #fbe6cf;
+}
+.closet-surfaces > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.closet-surfaces .swatch {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  cursor: pointer;
+}
+.closet-surfaces .swatch.active {
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    0 0 0 3px #ffd85e;
+}
+
+/*
+ * A bigger plant, standing on the floor line next to the scratching post rather than hovering above the
+ * decoration row. Anchored left in pixels, like the post, because it sits in a corner of fixed objects.
+ */
+.room-plant {
+  left: 74px;
+  right: auto;
+  bottom: 20px;
+  font-size: 92px;
+  filter: drop-shadow(0 6px 6px #5c4a3a2e);
+}
+@media (max-width: 850px) {
+  .room-plant {
+    left: 52px;
+    bottom: 16px;
+    font-size: 62px;
+  }
+}
+
+/*
+ * The room is its own stacking context. Below 850px the sidebar becomes a fixed bar along the bottom
+ * of the screen with z-index 5, while the room only has `position: relative` — so its children, which
+ * climb as high as z-index 9 (the costume layer, the sleep scene), were being painted over that bar
+ * and swallowed every tap on the navigation. z-index 0 traps them inside the room, where their order
+ * relative to each other is all that matters. Night mode already did this by accident, through the
+ * `filter` it puts on the room.
+ */
+.pet-room-v2 {
+  z-index: 0;
+}
+
+/*
+ * The stage sits above the row of decorations so the "drop it here" hint stays readable while the child
+ * drags something over the room. Nothing else of the stage reaches the row: the cat's own picture ends
+ * 69px up and the row never goes past 61px, so no toy is hidden behind the cat.
+ */
+.pet-stage {
+  z-index: 5;
+}
+/* The three surfaces are bought separately, so the closet says which swatch is which. */
+.closet-surfaces .surface-group {
+  margin-bottom: 7px;
+}
+.closet-surfaces .surface-group > i {
+  flex: 0 0 100%;
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f0d3b0;
+}
+
+/*
+ * The plate is only the "drop it here" hint now, so it shows while something is being dragged and is
+ * invisible the rest of the time. It stands on the floor, in the same strip as the row of decorations,
+ * and that strip is 22px tall while the icons scale with the room — so as a permanent label it always
+ * ended up either covering a toy or covered by one. `visibility` rather than `display`, because the box
+ * still has to take up its space in the stage: without it the cat drops 34px onto the toys.
+ * The cat's name is on the cards above the room ("Połóż Mruczka spać"), where nothing can reach it.
+ */
+.pet-name-hidden {
+  visibility: hidden;
+}
+
+/*
+ * The floor is two bands now. The rug ran from 12px to 70px and the row of toys from 14px to 52px, so
+ * every toy standing in the middle of the room stood on the rug. The rug moves up to sit under the cat
+ * (its picture ends 69px up, inside the rug) and the toys keep the clear strip in front of it. The room
+ * is 65px taller so the floor has the depth for both — and it pushes the cat's head further from the
+ * clock as a side effect. Scoped to the wide layout: below 851px the row lives on a shelf above the
+ * furniture and the rug stays where it is, so there is nothing to separate down there.
+ */
+@media (min-width: 851px) {
+  .pet-room-v2 {
+    min-height: 520px;
+  }
+  .room-rug {
+    bottom: 50px;
+  }
+  .room-decor-row {
+    bottom: 8px;
+  }
+}
+
+/*
+ * The roomy layout, for windows wide enough to give it away. Everything here is a consequence of one
+ * decision: the floor is read as two depths. At the back stand the cat on its rug, the post, the plant
+ * and the lamp, all with their feet on the same line 76px up; in front of them, on bare floor, runs the
+ * row of toys. Before this they all shared the bottom 50px, so the toys stood on the rug and touched
+ * the room's bottom edge. The room is 80px taller and 110px wider to pay for the two depths, which also
+ * buys the closet and the fridge their larger size — they hang outside the room, so their width comes
+ * out of the page, not out of the floor. Scoped to 1600px so the narrower layouts, and the snapshot
+ * taken at 1440px, are left exactly as they were.
+ */
+@media (min-width: 1600px) {
+  main {
+    max-width: 1560px;
+  }
+  .pet-room-v2 {
+    min-height: 560px;
+    /* The floor takes 44% instead of 35%: the two depths need floor, not more empty wall. */
+    --floor-line: 56%;}
+  /* The cat sits in the middle of its rug, not at the back edge of it. */
+  .pet-stage {
+    bottom: 74px;
+  }
+  .room-rug {
+    bottom: 88px;
+    width: 320px;
+    height: 64px;
+  }
+  /* In front of the back line, clear of the 12px floor edge at the very bottom. */
+  .room-decor-row {
+    left: 265px;
+    right: 110px;
+    bottom: 26px;
+  }
+  /* Bigger toys: the row is 435px wide here, so the icons can grow well past the narrow-room cap. */
+  .room-decor-row .room-decor {
+    font-size: clamp(20px, 10cqw, 44px);
+  }
+  .room-scratcher {
+    left: 16px;
+    bottom: 84px;
+    transform: scale(1.25);
+    transform-origin: bottom left;
+  }
+  .room-plant {
+    left: 108px;
+    bottom: 84px;
+    font-size: 100px;
+  }
+  .room-lamp {
+    right: 16px;
+    bottom: 84px;
+    transform: scale(1.2);
+    transform-origin: bottom right;
+  }
+}
+
+/*
+ * Balloons let go: they rise from the floor and drift out through the ceiling. The scene mirrors the
+ * aquarium one — the icon in the row is small, so the click has to put something across the whole room
+ * to be worth watching. Each balloon gets its own lane, delay, speed and colour.
+ *
+ * They are drawn rather than set in the balloon emoji. That emoji is a strong red, and pastels cannot be
+ * filtered out of it: desaturating a dark red walks it towards grey, not towards white, so every lane
+ * came out muddy. Drawn, each colour is simply written down.
+ *
+ * Every flight finishes inside the 3.6s the scene lasts; the slowest is 0.45s late and 2.9s long. Before
+ * that the scene was the shorter of the two and the balloons vanished half way up.
+ */
+.balloon-show {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.balloon-show > span {
+  position: absolute;
+  bottom: -16%;
+  width: clamp(26px, 2.3vw, 40px);
+  height: clamp(32px, 2.9vw, 49px);
+  border-radius: 50% 50% 46% 46% / 56% 56% 44% 44%;
+  filter: drop-shadow(0 5px 7px #4a3f3324);
+  animation: balloon-rise 2.7s ease-in forwards;
+}
+/* The knot takes the balloon colour; the string hangs off it. */
+.balloon-show > span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 99%;
+  width: 8px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 0 0 55% 55%;
+  background: inherit;
+  filter: brightness(0.93);
+}
+.balloon-show > span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(99% + 6px);
+  width: 11px;
+  height: 24px;
+  border-left: 2px solid #cabfae;
+  border-radius: 0 0 0 70%;
+}
+.balloon-show .balloon-lane-1 {
+  left: 11%;
+  animation-duration: 2.5s;
+  background: radial-gradient(circle at 32% 27%, #ffffffd9 0 11%, #fbc3d1 46%, #f0a2b6 100%);
+}
+.balloon-show .balloon-lane-2 {
+  left: 30%;
+  animation-delay: 0.2s;
+  animation-duration: 2.9s;
+  background: radial-gradient(circle at 32% 27%, #ffffffd9 0 11%, #c3ddf7 46%, #9dc4ea 100%);
+}
+.balloon-show .balloon-lane-3 {
+  left: 52%;
+  animation-delay: 0.4s;
+  animation-duration: 2.6s;
+  background: radial-gradient(circle at 32% 27%, #ffffffd9 0 11%, #c6e8cf 46%, #a1d5b1 100%);
+}
+.balloon-show .balloon-lane-4 {
+  left: 71%;
+  animation-delay: 0.1s;
+  animation-duration: 2.8s;
+  background: radial-gradient(circle at 32% 27%, #ffffffd9 0 11%, #dccdf3 46%, #bfaae7 100%);
+}
+.balloon-show .balloon-lane-5 {
+  left: 87%;
+  animation-delay: 0.45s;
+  animation-duration: 2.7s;
+  background: radial-gradient(circle at 32% 27%, #ffffffd9 0 11%, #fce3ad 46%, #f3cd82 100%);
+}
+@keyframes balloon-rise {
+  0% {
+    bottom: -16%;
+    opacity: 0;
+    transform: translateX(0) rotate(-4deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(14px) rotate(5deg);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    bottom: 122%;
+    opacity: 0;
+    transform: translateX(-6px) rotate(-3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .balloon-show > span {
+    animation-duration: 0.01ms;
+  }
+}
+
+/* Login screen (web build only). It reuses .profile-card, so only two controls need anything. */
+.profile-card .guest-entry {
+  margin-top: 10px;
+  border: 1px solid #d9d3ca;
+  background: #fff;
+  color: #675bd3;
+}
+.profile-card .login-error {
+  display: block;
+  margin-top: 14px;
+  color: #c0392b;
+  font-weight: 700;
+}
+
+/*
+ * "Odśwież" reloads the app past the service worker cache. Below 850px the sidebar is a 72px bar along
+ * the bottom of the screen, so the button shares that row with the navigation instead of standing
+ * under it — that is the width where a stale cached build is hardest to get rid of by hand.
+ */
+.refresh-app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #e4dff6;
+  border-radius: 13px;
+  background: #f6f4ff;
+  color: #4f45a8;
+  font: 700 13px Fredoka, sans-serif;
+  cursor: pointer;
+}
+.refresh-app:hover {
+  background: #eeebff;
+}
+.refresh-app:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 850px) {
+  /* The wide sidebar is a flex column; here the same box has to lay its two children out side by side. */
+  .sidebar {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .sidebar nav {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .refresh-app {
+    flex: 0 0 54px;
+    flex-direction: column;
+    gap: 2px;
+    width: 54px;
+    margin-top: 0;
+    padding: 6px 4px;
+    font-size: 9px;
+  }
+}
+
+/* ============================================================================================
+ * ONE CUPBOARD, NOT TWO PIECES OF FURNITURE
+ *
+ * The wardrobe used to hang off the left of the room and the fridge off the right, so the room paid
+ * a margin on both sides and was left with about half the page. They are one cupboard on the right
+ * now, with two tabs, and the room takes back everything the wardrobe was using.
+ *
+ * Tabs rather than both halves stacked in one tall panel: split down the middle each half would get
+ * roughly 240px, less than the 310px the fridge has today. A tab gets the panel's whole height, so
+ * both halves end up bigger than they were. The cost is one tap before feeding, and fullness only
+ * falls a point every ten minutes, so that tap is cheap.
+ *
+ * Every rule the two old pieces of furniture owned - 47 of them, scattered through eight media
+ * blocks across two files - was deleted rather than overridden. What is below is the whole story.
+ * ============================================================================================ */
+
+.pet-room-v2 {
+  /* The strip beside the room that the cupboard stands in, and the gap between the two. */
+  --cupboard: 258px;
+  --cupboard-gap: 16px;
+}
+@media (max-width: 1100px) and (min-width: 851px) {
+  .pet-room-v2 {
+    --cupboard: 225px;
+    --cupboard-gap: 20px;
+  }
+}
+@media (min-width: 1600px) {
+  .pet-room-v2 {
+    --cupboard: 300px;
+  }
+}
+
+/* Beside the room, full height, so a tab can show what it holds without scrolling. */
+@media (min-width: 851px) {
+  .pet-room-v2 {
+    margin-left: 0;
+    margin-right: var(--cupboard);
+    overflow: visible !important;
+  }
+  .room-cupboard {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    bottom: 0;
+    right: calc(var(--cupboard) * -1);
+    width: calc(var(--cupboard) - var(--cupboard-gap));
+  }
+}
+
+/*
+ * Below 850px the sidebar is a bar along the bottom of the screen and the cupboard comes inside the
+ * room, across the whole floor. Two boxes of 43% each used to share that space; one full-width panel
+ * is what the tabs buy on a tablet.
+ */
+@media (max-width: 850px) {
+  .pet-room-v2 {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .room-cupboard {
+    position: absolute;
+    z-index: 3;
+    left: 14px;
+    right: 14px;
+    bottom: 18px;
+    height: 234px;
+  }
+}
+
+/* The cupboard itself: a wooden case with the tabs cut into its top edge. */
+.room-cupboard {
+  display: flex;
+  flex-direction: column;
+  padding: 0 11px 11px;
+  border: 8px solid #8d572f;
+  border-radius: 16px 16px 6px 6px;
+  background: #bd8250;
+  box-shadow: inset 0 0 0 3px #dba778;
+}
+.cupboard-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 0 -4px 10px;
+  padding-top: 9px;
+}
+.cupboard-tabs > button {
+  padding: 9px 4px 8px;
+  border: 0;
+  border-radius: 9px 9px 0 0;
+  background: #a06b3f;
+  color: #f0d3b0;
+  font: 700 11px Fredoka, sans-serif;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.cupboard-tabs > button:hover {
+  background: #ad7647;
+}
+.cupboard-tabs > button.active {
+  background: #fff1dd;
+  color: #7a4a20;
+  box-shadow: inset 0 -2px 0 #dba778;
+}
+.cupboard-tabs > button:focus-visible {
+  outline: 3px solid #fff1dd;
+  outline-offset: -3px;
+}
+
+/*
+ * The open tab fills what the tabs leave and scrolls only when it has to. min-height:0 is what lets
+ * a flex child shrink under its own content - without it the panel grows instead and the scrollbar
+ * never appears. The explicit [hidden] rule is needed because a class-level display beats the
+ * browser's own [hidden] { display: none }.
+ */
+.cupboard-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.cupboard-panel[hidden] {
+  display: none;
+}
+
+.closet-rail {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 58px;
+  align-content: start;
+  gap: 8px;
+  padding-right: 3px;
+}
+.closet-rail > button {
+  height: 58px;
+  overflow: hidden;
+  border: 2px solid #e7bd91;
+  border-radius: 9px;
+  background: #fff1dd;
+  font-size: 31px;
+  cursor: grab;
+}
+.closet-rail > button.active {
+  border-color: #6a5bd5;
+  background: #eeebff;
+  box-shadow: 0 0 0 3px #6a5bd530;
+}
+.closet-rail > small {
+  grid-column: 1 / -1;
+  margin-top: 40px;
+  text-align: center;
+  color: #fbe9d4;
+}
+
+.cupboard-fridge {
+  padding: 9px 6px;
+  border-radius: 8px;
+  background: #e9f4f4;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.fridge-door {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 96px;
+  align-content: start;
+  gap: 8px;
+}
+
+/* On a tablet the cupboard is wide and short, so both halves lay out in rows instead of columns. */
+@media (max-width: 850px) {
+  .closet-rail {
+    grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  }
+  .fridge-door {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    grid-auto-rows: 88px;
+  }
+}
+
+/* ============================================================================================
+ * THE ROOM AFTER THE CUPBOARD MOVED
+ *
+ * Losing the left-hand furniture gave the room room, and everything inside it was still drawn for
+ * the old narrow box: a small cat marooned in the middle and toys the size of a thumbnail.
+ *
+ * The arrangement is not new. The 1600px layout already read the floor as two depths - the cat on
+ * its rug, the post, the plant and the lamp on one line at the back, and the toys in front of them
+ * on bare floor. It was scoped to 1600px because nothing narrower had the floor to spare.
+ *
+ * What is vertical (the two depths) holds at every wide width. What is horizontal does not, and
+ * that is why this splits in two: measured, the room is 766px at a 1440 window but only 532px at a
+ * tablet held sideways, because the cupboard costs the same 300px out of a much smaller page. One
+ * set of left/right values for both put the plant behind the cat and squeezed the toys to 20px.
+ * ============================================================================================ */
+
+@media (min-width: 851px) {
+  .pet-room-v2 {
+    min-height: 580px;
+  }
+  /* The back line: cat, rug and all three pieces of corner furniture stand at the same depth. */
+  .pet-room-v2 .pet-stage {
+    bottom: 74px;
+  }
+  .pet-room-v2 .room-rug {
+    bottom: 88px;
+  }
+  .pet-room-v2 .room-scratcher,
+  .pet-room-v2 .room-plant,
+  .pet-room-v2 .room-lamp {
+    bottom: 84px;
+  }
+  /* In front of that line, on bare floor, clear of the cat's paws. */
+  .pet-room-v2 .room-decor-row {
+    bottom: 24px;
+  }
+  /* The picture used to hang at 31% of a much narrower wall, which is now left of the window. */
+  .pet-room-v2 .room-picture {
+    top: 34px;
+  }
+}
+
+/*
+ * A tablet held sideways, or a window that is not full width. The room is around 530px, so the cat
+ * stays near its old size and the back line closes up - at the generous spacing below the plant ends
+ * up behind the cat and the row of toys has 180px to live in.
+ */
+@media (min-width: 851px) and (max-width: 1200px) {
+  /*
+   * The cat stays at its original 230 here. Enlarged to 252 it spanned 151-381 of a 532px room and the
+   * plant had nowhere left to stand that was not behind it - there is no free floor either side.
+   */
+  .pet-room-v2 .room-rug {
+    width: 272px;
+    height: 58px;
+  }
+  .pet-room-v2 .room-scratcher {
+    left: 8px;
+  }
+  /* Clear of the cat, which starts 151px in: the pot ends at 142. */
+  .pet-room-v2 .room-plant {
+    left: 74px;
+    font-size: 68px;
+  }
+  .pet-room-v2 .room-lamp {
+    right: 8px;
+  }
+  /*
+   * The row used to start 156px in and stop 92px short, which left 238px for something that holds nine
+   * toys and more - the last of them hung outside the room. Nothing in this strip has to be avoided:
+   * the post, the plant and the lamp all stand on the back line, well above it. What is left of the
+   * room here is the corner the mess sits in, so the row starts after it.
+   */
+  .pet-room-v2 .room-decor-row {
+    left: 106px;
+    right: 14px;
+  }
+  .pet-room-v2 .room-decor-row .room-decor {
+    --decor-size: 12cqw;
+    --decor-max: 42px;
+  }
+  /* Off centre, or it hangs on the cat's ears. */
+  .pet-room-v2 .room-clock {
+    left: 76%;
+  }
+  /* Pixels, not a percentage: at 24% of a 532px room the frame landed on the window. */
+  .pet-room-v2 .room-picture {
+    left: 196px;
+  }
+}
+
+/*
+ * A full-width window: the room is around 770px, as wide as the 1600px layout was built for.
+ * The cat grows from 230 to 288. Its outfits are positioned in pixels inside a 230-square costume
+ * layer, so scaling that layer is the only way to keep a hat on its head - the same trick the small
+ * assistant already uses, at the reciprocal ratio (288 / 230 = 1.252174).
+ */
+@media (min-width: 1201px) {
+  .pet-room-v2 .pet-visual {
+    width: 288px;
+    height: 288px;
+  }
+  .pet-room-v2 .pet-visual > img {
+    width: 288px !important;
+    height: 288px !important;
+  }
+  .pet-room-v2 .pet-visual > .pet-costume {
+    transform: scale(1.252174);
+    transform-origin: left top;
+  }
+  .pet-room-v2 .pet-v2 {
+    width: 340px;
+  }
+  .pet-room-v2 .room-rug {
+    width: 336px;
+    height: 68px;
+  }
+  .pet-room-v2 .room-scratcher {
+    left: 16px;
+    transform: scale(1.22);
+    transform-origin: bottom left;
+  }
+  .pet-room-v2 .room-plant {
+    left: 112px;
+    font-size: 100px;
+  }
+  .pet-room-v2 .room-lamp {
+    right: 16px;
+    transform: scale(1.18);
+    transform-origin: bottom right;
+  }
+  .pet-room-v2 .room-decor-row {
+    left: 240px;
+    right: 110px;
+  }
+  .pet-room-v2 .room-decor-row .room-decor {
+    --decor-size: 11cqw;
+    --decor-max: 50px;
+  }
+  .pet-room-v2 .room-clock {
+    left: 58%;
+  }
+  .pet-room-v2 .room-picture {
+    left: 27%;
+  }
+}
+
+/*
+ * On a tablet held upright the room was 776px tall to fit two pieces of furniture side by side with a
+ * shelf of toys above them. One cupboard needs far less: the wardrobe lays its ten outfits out in a
+ * single row across the full width, so the whole thing is 186px and the room comes down with it. The
+ * point of the shorter room is that the cupboard clears the bar along the bottom of the screen.
+ */
+@media (max-width: 850px) {
+  .pet-room-v2 {
+    height: 620px !important;
+    min-height: 620px !important;
+  }
+  .room-cupboard {
+    height: 186px;
+  }
+  .pet-room-v2 .pet-v2 {
+    bottom: 270px !important;
+  }
+  /* Clear of the cupboard below it (18px up, 186px tall) rather than tucked behind its top edge. */
+  .pet-room-v2 .room-decor-row {
+    bottom: 214px;
+  }
+  .pet-room-v2 .room-decor-row .room-decor {
+    --decor-size: 9cqw;
+    --decor-max: 42px;
+  }
+  /* Off centre and higher, or it hangs on the cat's ears. */
+  .pet-room-v2 .room-clock {
+    left: 74%;
+    top: 40px;
+  }
+}
+
+/* ============================================================================================
+ * THE FLOOR LINE IS A VARIABLE NOW
+ *
+ * --floor-line existed and was set at 1600px, with a comment about the floor taking 44% - but it was
+ * never read anywhere, so the floor was 35% at every width. It is wired into the room's background
+ * and its front edge now, which is what makes the tablet layout below possible and also makes the
+ * 1600px comment true for the first time.
+ * ============================================================================================ */
+
+.pet-room-v2::after {
+  top: var(--floor-line, 65%);
+}
+
+/*
+ * Held upright, the cupboard stands on the floor and takes the whole width of it. With the floor at
+ * its usual 35% of the room there was nothing left: the cat stood at 270px in a room whose floor
+ * started at 217px, which is to say on the wall, and the rug lay at 8px, behind the cupboard.
+ *
+ * So the floor is deep here. Reading up from the bottom: cupboard, then the row of toys in front of
+ * it, then the rug with the cat on it, then the floor edge, then wall.
+ */
+@media (max-width: 850px) {
+  .pet-room-v2 {
+    --floor-line: 44%;
+  }
+  .pet-room-v2 .pet-v2 {
+    bottom: 268px !important;
+  }
+  .pet-room-v2 .room-rug {
+    bottom: 276px;
+    width: 244px;
+    height: 50px;
+  }
+}
+
+/* ============================================================================================
+ * TWO THINGS THE TABLET SHOWED THAT THE MEASUREMENTS DID NOT
+ * ============================================================================================ */
+
+/*
+ * Held upright, the post, the plant and the lamp were invisible. They stand 16-28px up, and the
+ * cupboard now covers 18-204px of the floor, so all three were behind it. Deepening the floor left a
+ * clear strip between the top of the cupboard and the floor edge - 143px of it - and the cat only
+ * takes the middle of that strip, so the two corners are free. They stand there now.
+ */
+@media (max-width: 850px) {
+  .pet-room-v2 .room-scratcher {
+    left: 12px;
+    bottom: 282px;
+    transform: scale(0.74);
+    transform-origin: bottom left;
+  }
+  .pet-room-v2 .room-plant {
+    left: 104px;
+    right: auto;
+    bottom: 284px;
+    font-size: 64px;
+  }
+  .pet-room-v2 .room-lamp {
+    right: 12px;
+    bottom: 282px;
+    transform: scale(0.68);
+    transform-origin: bottom right;
+  }
+}
+
+/*
+ * Between 851 and 1300 the page keeps a desktop-sized gutter - clamp(28px, 5vw, 75px) is 59px a side
+ * at a tablet held sideways - while the room is the one part of the page that has none to spare. The
+ * gutter shrinks and the gap beside the cupboard closes up, which is worth about 70px of room.
+ *
+ * This is the page's own padding, so every tab gets the wider content, not just the room.
+ */
+@media (min-width: 851px) and (max-width: 1300px) {
+  main {
+    padding-left: clamp(16px, 2.2vw, 34px);
+    padding-right: clamp(16px, 2.2vw, 34px);
+  }
+  .pet-room-v2 {
+    --cupboard-gap: 18px;
+  }
+}
+
+/* The picture game turns itself off when nothing in the chosen material has a picture to ask about. */
+.game-grid button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.game-grid button:disabled p {
+  color: #8a6a2a;
+  font-weight: 600;
+}
+
+/*
+ * Asking before a card is deleted. Built on the same .modal the card form uses, so it inherits the
+ * card, the shadow and the backdrop; only the parts that make it a question are here. The two answers
+ * are told apart by weight and colour rather than position alone - "Zostaw" is the wide, calm one.
+ */
+.confirm-modal {
+  width: min(440px, 100%);
+  text-align: center;
+}
+.confirm-picture {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  margin: 4px auto 18px;
+  border-radius: 22px;
+  background: #f4f1eb;
+  font-size: 62px;
+  overflow: hidden;
+}
+.confirm-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.confirm-modal h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+.confirm-modal > p {
+  margin: 0 0 26px;
+  color: #817a86;
+}
+.confirm-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.confirm-buttons > button {
+  border: 0;
+  border-radius: 13px;
+  padding: 15px;
+  font-weight: 700;
+}
+.confirm-keep {
+  background: #efedfb;
+  color: #5e52c6;
+}
+.confirm-keep:hover {
+  background: #e5e1f8;
+}
+.confirm-remove {
+  background: #ffe8e3;
+  color: #be5749;
+}
+.confirm-remove:hover {
+  background: #ffd9d1;
+}
+.confirm-buttons > button:focus-visible {
+  outline: 3px solid #675bd3;
+  outline-offset: 2px;
+}
+
+/*
+ * Dragging with a finger.
+ *
+ * The ghost follows the pointer, so it sits exactly where the drop test looks - without
+ * `pointer-events: none` every elementFromPoint would find the ghost instead of the cat and nothing
+ * could ever be dropped.
+ *
+ * `touch-action: none` on the items themselves stops the browser from claiming the gesture as a scroll
+ * halfway through a drag. The trade is that a finger starting on an item cannot scroll the page; it
+ * scrolls from anywhere else, and the cupboard was sized so that its contents fit without scrolling.
+ */
+.floating-drag-icon {
+  pointer-events: none;
+  z-index: 40;
+}
+.closet-rail > button,
+.fridge-food > button:first-child,
+.ready-shake {
+  touch-action: none;
+}
+
+/*
+ * The accessories are SVGs on the cat's own 230x230 grid (see src/petAccessories.tsx), so each one
+ * fills the costume layer and needs no placement of its own - that is the whole point of the change.
+ * Ninety-odd rules of hand-tuned offsets went away with it.
+ */
+.drawn-accessory {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.drawn-accessory > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Wings belong on the cat's back, so their layer goes under the picture instead of over it. */
+.pet-costume:has(.drawn-behind) {
+  z-index: 1;
+}
+
+/* The list of study sets in Settings: name, how many cards carry it, and a way to take it off them. */
+.study-set-list {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.study-set-list > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e4dfd7;
+  border-radius: 12px;
+  background: #fff;
+}
+.study-set-list > li > span {
+  font-weight: 600;
+  color: #3d3750;
+}
+.study-set-list > li > small {
+  margin-right: auto;
+  color: #8b8497;
+  font-variant-numeric: tabular-nums;
+}
+.study-set-list > li > button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 13px;
+  background: #ffe8e3;
+  color: #be5749;
+  font-size: 13px;
+  font-weight: 700;
+}
+.study-set-list > li > button:hover {
+  background: #ffd9d1;
+}
+
+/* ============================================================================================
+ * THE FIXTURES, REDRAWN
+ *
+ * The wall is much bigger than it was when these were drawn for a 520px room, and they were never
+ * resized with it: a 48px clock and a 110px window on a 766px wall read as doll furniture.
+ * ============================================================================================ */
+
+/* A window is glazing bars as much as it is a hole in the wall; without them this was a blue rectangle. */
+.pet-room-v2 > .room-window::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#fdfbf6 0 0) 50% 0 / 7px 100% no-repeat,
+    linear-gradient(#fdfbf6 0 0) 0 50% / 100% 7px no-repeat;
+}
+
+/*
+ * The lamp: a proper tapered shade instead of a rounded box, a thin brass stem and a weighted foot.
+ * The glow is on the shade rather than the room, so night mode can brighten it without lighting the
+ * whole wall.
+ */
+.pet-room-v2 .room-lamp > i {
+  width: 80px;
+  height: 54px;
+  border-radius: 4px 4px 8px 8px;
+  clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+  background: linear-gradient(#fff6e8, #ffd2a8 62%, #f6b984);
+  box-shadow: none;
+}
+.pet-room-v2 .room-lamp > i::after {
+  left: 4px;
+  right: 4px;
+  bottom: -6px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff4dc;
+  box-shadow: 0 10px 34px #ffd9a6cc;
+}
+.pet-room-v2 .room-lamp > b {
+  top: 54px;
+  width: 6px;
+  height: 88px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f3dcc4, #c69a72 50%, #9a7150);
+}
+.pet-room-v2 .room-lamp::after {
+  width: 64px;
+  height: 17px;
+  background: radial-gradient(ellipse at 40% 30%, #efd9c2, #b98f68);
+  box-shadow: 0 3px 7px #3f382f33;
+}
+
+/*
+ * The scratching post: a thicker sisal column with the rope actually reading as rope, a wooden cap and
+ * a base wide enough to look like it would not tip over, and the toy hanging on a string from the cap.
+ */
+.pet-room-v2 .room-scratcher > b {
+  width: 28px;
+  height: 92px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(#e6cba4 0 5px, #cfa877 5px 6px, #e0c194 6px 11px, #c49b6a 11px 12px);
+  box-shadow: inset -6px 0 8px #00000018;
+}
+.pet-room-v2 .room-scratcher > i {
+  width: 60px;
+  height: 15px;
+  border-radius: 8px;
+  background: linear-gradient(#c08d55, #8d5f34);
+  box-shadow: 0 3px 5px #3f382f2e;
+}
+.pet-room-v2 .room-scratcher::after {
+  width: 70px;
+  height: 17px;
+  border-radius: 9px;
+  background: linear-gradient(#c08d55, #8d5f34);
+}
+.pet-room-v2 .room-scratcher::before {
+  right: 0;
+  top: 15px;
+  width: 17px;
+  height: 17px;
+  background: #e2685f;
+  box-shadow:
+    0 -14px 0 -7px #a8804f,
+    inset -3px -3px 5px #00000022;
+}
+
+/* A clock the size of a clock, dead centre of the wall, with hands that grew with it. */
+@media (min-width: 851px) {
+  .pet-room-v2 .room-clock {
+    left: 50%;
+    top: 58px;
+    width: 84px;
+    height: 84px;
+    border-width: 6px;
+  }
+  .pet-room-v2 .room-clock::after {
+    inset: 7px;
+    border-width: 3px;
+  }
+  .pet-room-v2 .room-clock::before {
+    width: 11px;
+    height: 11px;
+    margin: -5.5px 0 0 -5.5px;
+  }
+  .pet-room-v2 .room-clock > i {
+    width: 5px;
+    height: 19px;
+    margin-left: -2.5px;
+  }
+  .pet-room-v2 .room-clock > b {
+    width: 4px;
+    height: 30px;
+    margin-left: -2px;
+  }
+  .pet-room-v2 > .room-window {
+    left: 50px;
+    top: 46px;
+    width: 152px;
+    height: 136px;
+    border-width: 11px;
+  }
+  .pet-room-v2 > .room-window::before {
+    font-size: 54px;
+  }
+}
+
+/* Upright the wall is shorter and the cat is centred on it, so the clock keeps to one side. */
+@media (max-width: 850px) {
+  .pet-room-v2 .room-clock {
+    width: 68px;
+    height: 68px;
+    border-width: 5px;
+    transform: translateX(-50%);
+  }
+  .pet-room-v2 .room-clock > i {
+    width: 4px;
+    height: 16px;
+    margin-left: -2px;
+  }
+  .pet-room-v2 .room-clock > b {
+    width: 3px;
+    height: 25px;
+    margin-left: -1.5px;
+  }
+}
+
+/*
+ * The sets already in use, as buttons under the field.
+ *
+ * They were a <datalist> first, which is correct HTML and useless here: it has no visible affordance,
+ * so nothing appears until you happen to type the first letters of a set that already exists - and if
+ * you are typing a name from memory you never find out you did not have to. The datalist stays for
+ * anyone who does type, but the buttons are the part that can be seen. The E2E test that only checked
+ * the options existed in the DOM was passing the whole time, which is what made this easy to miss.
+ */
+.known-sets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+}
+.known-sets > b {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8b8497;
+  text-transform: uppercase;
+}
+.known-sets > button {
+  border: 1px solid #ded9d2;
+  border-radius: 20px;
+  padding: 7px 14px;
+  background: #fff;
+  color: #5f5965;
+  font-size: 13px;
+  font-weight: 600;
+}
+.known-sets > button:hover {
+  border-color: #675bd3;
+  color: #4f45a8;
+}
+.known-sets > button.chosen {
+  border-color: #675bd3;
+  background: #675bd3;
+  color: #fff;
+}
+.known-sets > button:focus-visible {
+  outline: 3px solid #675bd3;
+  outline-offset: 2px;
+}
+
+/* The shop shows drawn icons as well as emoji, so a picture has to fit its tile. */
+.product-picture img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+
+/* ============================================================================================
+ * ASKED FOR AFTER LOOKING AT IT ON THE TABLET
+ * ============================================================================================ */
+
+/*
+ * The wings are the emoji pair again. A drawn pair was tried twice and neither read as well: the cat
+ * is sitting, so most of a wing is behind its body whatever shape it has, and two ready-made feathered
+ * wings survive that better than an outline does. This is the placement they had before.
+ */
+.drawn-accessory.drawn-wings {
+  inset: auto;
+  left: 50%;
+  top: 92px;
+  width: 310px;
+  height: 115px;
+  transform: translateX(-50%);
+  font-size: 0;
+}
+.drawn-wings::before,
+.drawn-wings::after {
+  content: '🪽';
+  position: absolute;
+  top: 0;
+  font-size: 105px;
+  filter: drop-shadow(0 5px 4px #60528433);
+}
+.drawn-wings::before {
+  left: 0;
+  transform: scaleX(-1) rotate(-13deg);
+}
+.drawn-wings::after {
+  right: 0;
+  transform: rotate(-13deg);
+}
+
+/* A lamp worth buying: coral shade, warm light under it, brass stem, plum foot. */
+.pet-room-v2 .room-lamp > i {
+  background: linear-gradient(#fff2f6, #ffb9cf 58%, #f58fb4);
+  box-shadow: inset 0 -7px 12px #e07fa540;
+}
+.pet-room-v2 .room-lamp > i::after {
+  background: #fff6d8;
+  box-shadow: 0 12px 40px #ffcf9ee0;
+}
+.pet-room-v2 .room-lamp > b {
+  background: linear-gradient(90deg, #ffe9b8, #e0b055 50%, #a87b32);
+}
+.pet-room-v2 .room-lamp::after {
+  background: radial-gradient(ellipse at 40% 30%, #d59ec4, #9c5f8c);
+}
+
+/* The fish were small enough to miss in a room this size. */
+.fish-show > span {
+  font-size: clamp(38px, 4.8vw, 64px);
+}
+
+/*
+ * Bigger balloons, and they leave through the ceiling with time to spare. They used to start well
+ * below the floor, which spent a third of the flight out of sight, and stopped just past the top edge.
+ */
+.balloon-show > span {
+  width: clamp(38px, 3.4vw, 58px);
+  height: clamp(46px, 4.2vw, 70px);
+}
+.balloon-show > span::before {
+  width: 11px;
+  height: 10px;
+}
+.balloon-show > span::after {
+  top: calc(99% + 9px);
+  width: 14px;
+  height: 30px;
+}
+@keyframes balloon-rise {
+  0% {
+    bottom: -8%;
+    opacity: 0;
+    transform: translateX(0) rotate(-4deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(16px) rotate(5deg);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    bottom: 138%;
+    opacity: 0;
+    transform: translateX(-7px) rotate(-3deg);
+  }
+}
+
+/*
+ * A drawn dictionary icon is a 64-square that has to sit inside the picture frame, not a photo that
+ * fills it. It shares those frames with photos the child took, which are cropped with object-fit:
+ * cover - applied to an icon that scales it to the frame's width and cuts the middle out.
+ */
+.word-picture img.drawn-picture,
+.flashcard img.drawn-picture,
+.quiz-picture img.drawn-picture {
+  width: auto;
+  height: 78%;
+  max-width: 78%;
+  padding: 0;
+  object-fit: contain;
+}
+
+/*
+ * The third answer state: the word was shown because three tries went by, which is neither the green
+ * of a correct spelling nor the red of a wrong one. Amber, and no shake - nothing went wrong, the
+ * child simply did not know it.
+ */
+.feedback.revealed {
+  color: #8a6a2a;
+}
+.feedback-panel.revealed {
+  background: #fff3d9;
+  border: 2px solid #e0ab45;
+  color: #85601c;
+}
+
+/* Leaves coming down when the branch is shaken - the balloons' rise, turned upside down. */
+.leaf-show {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.leaf-show > span {
+  position: absolute;
+  top: -12%;
+  font-size: clamp(30px, 6cqw, 62px);
+  line-height: 1;
+  animation: leaf-fall 6.5s linear forwards;
+}
+@keyframes leaf-fall {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  10% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(115vh) rotate(320deg); opacity: 0; }
+}
+.leaf-show .leaf-lane-1 { left: 9%; animation-delay: 0s; }
+.leaf-show .leaf-lane-2 { left: 24%; animation-delay: 0.35s; }
+.leaf-show .leaf-lane-3 { left: 41%; animation-delay: 0.15s; }
+.leaf-show .leaf-lane-4 { left: 59%; animation-delay: 0.5s; }
+.leaf-show .leaf-lane-5 { left: 75%; animation-delay: 0.25s; }
+.leaf-show .leaf-lane-6 { left: 89%; animation-delay: 0.6s; }
+
+/* The parasol show: it opens over the cat, rain lands on the canopy and runs off both edges. */
+/*
+ * Beside the cat, not over it. The owner set 44.8% in the Studio, where the cat was drawn narrower;
+ * measured in the room it runs from 32% to 67.5% across, so a parasol a quarter of the room wide
+ * starting at 44.8% lands squarely on it. It starts past the cat instead, and sits on the layer below
+ * so that anything it does touch it passes behind rather than covering.
+ */
+/*
+ * Held over the cat: the pole beside its head, the canopy above it.
+ *
+ * The pole is drawn down the middle of the SVG, so where the element sits decides where the pole
+ * lands. It is placed so the pole grazes the edge of the cheek - close enough to look held, not so
+ * far in that it crosses the face - and the canopy, stretched 1.7 about that pole, reaches back over
+ * the head from there. The bottom is
+ * chosen so the fabric hangs clear above the head with daylight between the two, rather than sitting
+ * on it and hiding the ears.
+ */
+.parasol-show {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 42%;
+  width: 25cqw;
+  pointer-events: none;
+  --canopy: 1.7;
+  animation: parasol-in 0.45s ease-out;
+}
+.parasol-show .parasol-canopy {
+  transform: translate(50px, 0) scale(var(--canopy), 1) translate(-50px, 0);
+}
+.parasol-show > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 5px rgba(74, 68, 83, 0.26));
+  animation: parasol-sway 2.8s ease-in-out infinite;
+  transform-origin: 50% 95%;
+}
+/* Fades in where it stands. Growing it from nothing and sliding it sideways read as a jump. */
+@keyframes parasol-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes parasol-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+/* Drops stop dead on the canopy, because the parasol is drawn and its edge is a known number. */
+.parasol-show .hit-drop { animation: drop-onto 1.2s linear infinite; }
+.parasol-show .hit-b { animation-delay: 0.4s; }
+.parasol-show .hit-c { animation-delay: 0.8s; }
+.parasol-show .run-drop { animation: drop-off 1.5s linear infinite; }
+.parasol-show .run-b { animation-delay: 0.9s; }
+@keyframes drop-onto {
+  0% { transform: translateY(-46px); opacity: 0; }
+  25% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes drop-off {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(58px); opacity: 0; }
+}
+
+/*
+ * Sizes below are cqw - a percentage of the ROOM's width, not the window's - so the room has to say
+ * it is a container. Without this line they silently fall back to the viewport and everything comes out
+ * roughly twice too big.
+ */
+.pet-room-v2 {
+  container-type: inline-size;
+}
+
+/*
+ * The room, arranged by its owner in the Studio and pasted in as she set it. Placement is a percentage
+ * of the room and size is `cqw`, both read against the room's own width.
+ *
+ * These sit at the end of the file and are written with the room in the selector, so they carry the
+ * same weight as the @media variants scattered above and win by coming later - which is the point.
+ * That does mean one set of numbers now covers every width, replacing the per-breakpoint tuning these
+ * fixtures used to have.
+ */
+.pet-room-v2 .room-scratcher {
+  left: 2%;
+  bottom: 24.3%;
+  width: 8.2cqw;
+  height: auto;
+  aspect-ratio: 0.53;
+  transform: none;
+}
+.pet-room-v2 .room-lamp {
+  left: 88.4%;
+  right: auto;
+  bottom: 28.8%;
+  width: 9.7cqw;
+  height: auto;
+  aspect-ratio: 0.45;
+  transform: none;
+}
+.pet-room-v2 .room-plant {
+  left: 68.8%;
+  right: auto;
+  bottom: 28.1%;
+  font-size: 15.6cqw;
+  transform: none;
+}
+/* The pumpkin waits in the cupboard and stands here once it is put out. */
+.pet-room-v2 .room-pumpkin {
+  position: absolute;
+  z-index: 2;
+  left: 18.1%;
+  bottom: 15.8%;
+  border: 0;
+  background: none;
+  padding: 0;
+  line-height: 1;
+  font-size: 16.4cqw;
+  cursor: pointer;
+  transition: transform 0.18s;
+  filter: drop-shadow(0 3px 4px rgba(74, 56, 39, 0.28));
+}
+.pet-room-v2 .room-pumpkin:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+.pet-room-v2 .room-pumpkin.pumpkin-lit {
+  filter: drop-shadow(0 0 16px #ffb03a) drop-shadow(0 0 30px #ff8c2a);
+}
+
+/*
+ * The fixtures are drawn from parts sized in fixed pixels - a 92px post inside the scratching post, a
+ * 94px stem inside the lamp - so moving the outer box to a `cqw` width left their insides at the old
+ * size and they came apart. Everything inside is a percentage of its own box now, which is what lets
+ * one set of placements hold at every room width.
+ */
+.pet-room-v2 .room-scratcher > b {
+  bottom: 8.6%;
+  width: 35.5%;
+  height: 79.3%;
+}
+.pet-room-v2 .room-scratcher > i {
+  width: 87%;
+  height: 11.2%;
+}
+.pet-room-v2 .room-scratcher::after {
+  width: 96.8%;
+  height: 12%;
+}
+.pet-room-v2 .room-scratcher::before {
+  right: 3.2%;
+  top: 11.2%;
+  width: 22.6%;
+  height: 12%;
+}
+.pet-room-v2 .room-lamp > i {
+  width: 94.6%;
+  height: 30.5%;
+}
+.pet-room-v2 .room-lamp > i::after {
+  left: 12%;
+  right: 12%;
+  bottom: -8%;
+  height: 16%;
+}
+.pet-room-v2 .room-lamp > b {
+  top: 30.5%;
+  width: 9.5%;
+  height: 57.3%;
+}
+.pet-room-v2 .room-lamp::after {
+  width: 73%;
+  height: 8.5%;
+}
+
+/*
+ * The floor's edge is drawn by the room itself and painted over anything that does not claim a layer,
+ * which is how the line ended up running through the plant. Both of these stand on the floor, so they
+ * belong above it.
+ */
+.pet-room-v2 .room-plant,
+.pet-room-v2 > .room-window {
+  z-index: 2;
+}
+
+/*
+ * Autumn through the window. Drawn as an SVG child of the pane rather than as background gradients:
+ * a gradient can only make circles, and circles read as circles, not as trees.
+ */
+.room-view {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Rain on the glass, bought like anything else and switched on from the cupboard. */
+.room-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.room-rain > i {
+  position: absolute;
+  top: -14%;
+  width: 3px;
+  height: 13%;
+  border-radius: 2px;
+  background: #6aa8dc;
+  opacity: 0.85;
+  animation: pane-rain 1.1s linear infinite;
+}
+@keyframes pane-rain {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.85; }
+  100% { transform: translateY(760%); opacity: 0; }
+}
+.room-rain > i:nth-child(1) { left: 12%; animation-delay: 0s; }
+.room-rain > i:nth-child(2) { left: 28%; animation-delay: 0.35s; }
+.room-rain > i:nth-child(3) { left: 44%; animation-delay: 0.7s; }
+.room-rain > i:nth-child(4) { left: 60%; animation-delay: 0.15s; }
+.room-rain > i:nth-child(5) { left: 76%; animation-delay: 0.55s; }
+.room-rain > i:nth-child(6) { left: 90%; animation-delay: 0.9s; }
+
+/*
+ * Window, picture and clock all hang on the same wall, and at 558px across it is not wide enough for
+ * the three of them in a row on the left: the gap between the window and the centred clock is 34px and
+ * the picture is 84px. The clock cannot move, being centred by design, and the window owns its corner,
+ * so the picture goes to the right of the clock instead - clear of it at every width, and well clear
+ * of the coin purse in the far corner.
+ */
+.pet-room-v2 .room-picture {
+  left: 62%;
+}
+
+/* ==========================================================================
+   Jesienna trasa
+   Dopisane na końcu pliku, bo tak działa ten arkusz: nadpisanie ma tę samą
+   wagę co reguła bazowa, więc wygrywa to, co leży niżej.
+   ========================================================================== */
+
+.trail-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  text-align: left;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: none;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #fbe6da 0%, #f7d9bd 100%);
+  color: #4a2a16;
+  cursor: pointer;
+}
+.trail-card .trail-card-art {
+  font-size: 42px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.trail-card > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.trail-card h2 {
+  margin: 6px 0 3px;
+  font-size: 21px;
+}
+.trail-card p {
+  margin: 0;
+  font-size: 14.5px;
+  opacity: 0.78;
+}
+.trail-card i {
+  flex: 0 0 auto;
+  color: #b4501f;
+}
+
+.trail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.trail-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid var(--line, #e9e4dd);
+  border-radius: 24px;
+  padding: 18px 20px;
+}
+.trail-top h2 {
+  margin: 5px 0 4px;
+  font-size: 21px;
+}
+.trail-top p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #7c7688;
+}
+.trail-back {
+  border: 1px solid var(--line, #e9e4dd);
+  background: #faf7f2;
+  border-radius: 12px;
+  padding: 8px 13px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.trail-route {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/*
+ * Jeden przystanek to kropka i treść obok. Linia między przystankami jest tłem kropki, nie osobnym
+ * elementem — inaczej trzeba by ją chować przy ostatnim, a to jedna reguła więcej do zapomnienia.
+ */
+.trail-stop {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 14px;
+}
+.trail-stop:last-child .trail-dot::after {
+  display: none;
+}
+.trail-dot {
+  position: relative;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  background: #ece7e0;
+  color: #8b8377;
+}
+.trail-dot::after {
+  content: '';
+  position: absolute;
+  top: 44px;
+  bottom: -18px;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: #ece7e0;
+}
+.trail-passed .trail-dot {
+  background: #3d6b3a;
+  color: #fff;
+}
+.trail-passed .trail-dot::after {
+  background: #b7d3b3;
+}
+.trail-open .trail-dot {
+  background: #b4501f;
+  color: #fff;
+  box-shadow: 0 0 0 5px #fbe6da;
+}
+
+.trail-body {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--line, #e9e4dd);
+  border-radius: 20px;
+  padding: 14px 16px;
+}
+.trail-open .trail-body {
+  border-color: #e8b795;
+}
+.trail-locked .trail-body {
+  background: #faf8f5;
+}
+.trail-body > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.trail-body h3 {
+  margin: 0;
+  font-size: 17px;
+  flex: 1;
+}
+.trail-prize {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #f6f1ea;
+  border-radius: 20px;
+  padding: 5px 12px 5px 8px;
+}
+.trail-prize i {
+  font-style: normal;
+  font-size: 19px;
+  line-height: 1;
+}
+.trail-prize b {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #7c7688;
+}
+.trail-locked .trail-prize {
+  opacity: 0.55;
+}
+.trail-friends-here {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b4501f;
+}
+.trail-locked p.trail-locked,
+.trail-stop p.trail-locked {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: #9a9184;
+}
+
+.trail-words {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.trail-words li {
+  background: #f6f1ea;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.trail-actions {
+  margin-top: 14px;
+}
+.trail-actions small {
+  display: block;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: #7c7688;
+  line-height: 1.45;
+}
+.trail-go {
+  border: none;
+  border-radius: 14px;
+  background: #b4501f;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 700;
+  padding: 12px 22px;
+  cursor: pointer;
+  min-height: 46px;
+}
+.trail-go:disabled {
+  background: #d9cfc3;
+  cursor: default;
+}
+
+.trail-race {
+  background: #fff;
+  border: 1px solid var(--line, #e9e4dd);
+  border-radius: 24px;
+  padding: 18px 20px;
+}
+.trail-race h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.trail-race > p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #7c7688;
+  max-width: 58ch;
+}
+.trail-race label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7c7688;
+  margin-bottom: 10px;
+}
+.trail-race input,
+.trail-race textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid var(--line, #e9e4dd);
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 15px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: #faf7f2;
+}
+.trail-copy {
+  border: 1px solid var(--line, #e9e4dd);
+  background: #faf7f2;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  min-height: 44px;
+}
+.trail-copied {
+  margin-left: 10px;
+  font-size: 13px;
+  color: #3d6b3a;
+  font-weight: 600;
+}
+.trail-friend-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.trail-friend-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line, #e9e4dd);
+}
+.trail-friend-list b {
+  font-size: 15px;
+}
+.trail-friend-list small {
+  flex: 1;
+  font-size: 13px;
+  color: #7c7688;
+}
+.trail-friend-list button {
+  border: 1px solid var(--line, #e9e4dd);
+  background: #faf7f2;
+  border-radius: 10px;
+  padding: 6px 11px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.trail-test {
+  background: #fff;
+  border: 1px solid var(--line, #e9e4dd);
+  border-radius: 24px;
+  padding: 20px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.trail-test-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.trail-test-top span {
+  font-size: 14px;
+  font-weight: 700;
+  color: #7c7688;
+  font-variant-numeric: tabular-nums;
+}
+.trail-test h2 {
+  margin: 18px 0 4px;
+  font-size: 34px;
+}
+.trail-test > p {
+  margin: 0 0 18px;
+  color: #7c7688;
+  font-size: 14.5px;
+}
+.trail-test input {
+  width: 100%;
+  border: 2px solid var(--line, #e9e4dd);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.trail-test input:focus {
+  outline: none;
+  border-color: #b4501f;
+}
+.trail-missed {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  color: #b4501f;
+}
+.trail-test-done h2 {
+  margin-top: 0;
+}
+
+@media (max-width: 620px) {
+  .trail-card {
+    gap: 12px;
+    padding: 16px;
+  }
+  .trail-card .trail-card-art {
+    font-size: 32px;
+  }
+  .trail-stop {
+    gap: 11px;
+  }
+  .trail-dot {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  .trail-dot::after {
+    top: 36px;
+  }
+  .trail-test h2 {
+    font-size: 28px;
+  }
+}
+
+/*
+ * Rzeczy w pokoju to przyciski, a przeglądarka na tablecie podświetla dotknięty przycisk własnym
+ * prostokątem — przy dyni, która jest emoji w kwadratowym pudełku, wygląda to jak kwadrat światła
+ * zostający po zgaszeniu. Nigdzie w arkuszu tego nie wyłączaliśmy. Obrys dla klawiatury zostaje,
+ * bo `:focus-visible` nie odpala się przy dotknięciu.
+ */
+.pet-room-v2 button,
+.room-cupboard button,
+.closet-rail button {
+  -webkit-tap-highlight-color: transparent;
+}
+.pet-room-v2 button:focus:not(:focus-visible) {
+  outline: none;
+}
+.pet-room-v2 button:focus-visible {
+  outline: 3px solid #675bd3;
+  outline-offset: 2px;
+}
+
+/* Meta trasy: cztery nagrody za całość, w jednym rzędzie pod opisem. */
+.trail-prizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.trail-finish .trail-dot {
+  font-size: 19px;
+}
+.trail-finish.trail-passed .trail-prizes .trail-prize {
+  opacity: 1;
+}
+
+/*
+ * Powtórka na niskim ekranie: karta zostaje duża, a przyciski „Umiem" i „Jeszcze nie pamiętam"
+ * przyklejają się do dołu okna.
+ *
+ * Pierwsze podejście było odwrotne — całą stronę ograniczyłem do wysokości okna i kazałem karcie
+ * oddać miejsce. Przyciski były widoczne, ale karta kurczyła się do jednej trzeciej, obrazek robił
+ * się nieczytelny, a przy zmianie wysokości okna (pasek adresu na tablecie chowa się po dotknięciu)
+ * karta skakała. Karta jest treścią powtórki i ma wyglądać tak samo jak wszędzie indziej; to
+ * przyciski mają być zawsze pod ręką, a od tego jest sticky, nie ściskanie.
+ */
+@media (max-height: 820px) {
+  /* Pasek pod kartą ma wyglądać jak pasek, a nie jak coś pływającego po obrazku. */
+  .learn-wrap {
+    padding-bottom: 84px;
+  }
+  .learn-wrap .answer-buttons {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    margin-top: 14px;
+    padding: 12px 0;
+    background: #f7f5ef;
+    border-top: 1px solid #e5e0d8;
+    box-shadow: 0 -10px 18px #f7f5ef;
+  }
+  .learn-wrap .answer-buttons button {
+    min-height: 52px;
+  }
+}
+/* Niżej jest jeszcze pasek nawigacji, więc przyciski muszą się zatrzymać nad nim. */
+@media (max-height: 820px) and (max-width: 850px) {
+  .learn-wrap .answer-buttons {
+    bottom: 72px;
+  }
+}
+
+/*
+ * Ikonka w „Dopasuj pary". Wcześniej wypisywana jako zwykły tekst, więc rysowane ikonki pokazywały
+ * ścieżkę do pliku zamiast obrazka — jedyne takie miejsce w aplikacji, wszystkie inne szły przez
+ * CardPicture.
+ */
+.pairs-column button .pair-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 8px;
+  vertical-align: middle;
+  flex: 0 0 auto;
+}
+.pairs-column button .pair-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Trasa: test obok skrótów do powtórki i gier, żeby nie szukać ich w menu. */
+.trail-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.trail-side {
+  border: 1px solid var(--line, #e9e4dd);
+  background: #faf7f2;
+  border-radius: 14px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #5f54c9;
+  cursor: pointer;
+  min-height: 46px;
+}
+
+/*
+ * Werdykt w teście. Poprawna odpowiedź nie dawała wcześniej żadnego znaku — licznik się przesuwał i
+ * tyle — więc nie było jak poznać, że słówko zostało zaliczone. Oba wyniki wyglądają teraz tak samo
+ * mocno, tylko w innym kolorze, i nazywają słowo, którego dotyczą: zanim dziecko przeczyta, na
+ * ekranie stoi już następne.
+ */
+.trail-answer {
+  margin: 16px 0 0;
+  border-radius: 16px;
+  padding: 13px 16px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  text-align: left;
+  border: 2px solid transparent;
+}
+.trail-answer b {
+  font-weight: 700;
+}
+.trail-answer-ok {
+  background: #e2efdd;
+  border-color: #b7d3b3;
+  color: #2d5c2b;
+}
+.trail-answer-no {
+  background: #fbe6da;
+  border-color: #eec2a6;
+  color: #8f3c14;
+}
+
+/*
+ * Miniaturka rysunku: w szafie i przy nagrodzie na trasie. Sam rysunek jest przycięty do siebie
+ * ramką z THUMB, więc tutaj wystarczy dać mu kwadrat i pozwolić się wpisać.
+ */
+.drawn-thumb {
+  display: inline-flex;
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: middle;
+}
+.drawn-thumb svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.closet-rail button .drawn-thumb {
+  width: 1.9em;
+  height: 1.9em;
+}
+.trail-prize i .drawn-thumb {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+/* Przycisk „Sprawdź" nie może dotykać ramki z wynikiem — inaczej wygląda, jakby był jej częścią. */
+.trail-test > button.trail-go {
+  margin-bottom: 6px;
+}
+.trail-test .trail-answer {
+  margin-top: 22px;
+}
+
+/*
+ * Półka z nowościami sezonu. Cztery jesienne rzeczy stały w sklepie od początku, ale w jednym rzędzie
+ * z sześćdziesięcioma innymi — czyli nie do znalezienia. Wyróżnia je tylko to miejsce i ramka.
+ */
+.shop-season {
+  margin: 0 0 20px;
+  padding: 14px 16px 6px;
+  border: 2px solid #e8b795;
+  border-radius: 20px;
+  background: #fdf3ea;
+}
+.shop-season > b {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  font-weight: 700;
+  color: #b4501f;
+  margin-bottom: 12px;
+}
+
+/*
+ * Pinezka koleżanki na trasie: jej kot w tym, co miał na sobie, kiedy kopiowała kod. Ubranka są
+ * rysowane w tym samym kwadracie 230 co obrazek kota, więc leżą na nim bez żadnych przeliczeń —
+ * wystarczy wspólne pudełko i pozycjonowanie, które te rysunki już zakładają.
+ */
+.trail-friends-here {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0 0;
+}
+.trail-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fdf3ea;
+  border: 1px solid #eec2a6;
+  border-radius: 30px;
+  padding: 4px 14px 4px 4px;
+}
+.trail-pin-cat {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+}
+.trail-pin-cat img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.trail-pin b {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #8f3c14;
+}
+
+/*
+ * Wskazówka o trasie na fioletowej karcie. Kafelek trasy leży niżej, za statystykami i nagłówkiem
+ * działu, więc przy wejściu na tablecie w ogóle go nie widać. Strzałka mówi „to jest niżej", a samo
+ * kliknięcie prowadzi prosto na trasę — skoro i tak trzeba w coś trafić palcem.
+ */
+.hero-card .hero-trail {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  border: 1px solid #ffffff55;
+  border-radius: 30px;
+  padding: 10px 18px;
+  background: #ffffff1f;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  box-shadow: none;
+  min-height: 44px;
+}
+.hero-card .hero-trail span {
+  font-size: 18px;
+  line-height: 1;
+}
+.hero-card .hero-trail svg {
+  animation: hero-trail-skacz 1.9s ease-in-out infinite;
+}
+@keyframes hero-trail-skacz {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+  85% {
+    transform: translateY(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-card .hero-trail svg {
+    animation: none;
+  }
+}
+
+/*
+ * Jesienne powierzchnie. Pokój rysuje ścianę, podłogę i dywanik z tych zmiennych, więc każda z nich
+ * to tylko zestaw kolorów - żadnych nowych reguł na samym pokoju.
+ *
+ * Wzory na tapetach są wklejonym svg, nie gradientem: liścia, grzybka ani żołędzia nie da się złożyć
+ * z kółek, a to one mają tu robić jesień. Próbka w szafie powtarza ten sam wzór mniejszym kaflem,
+ * żeby na guziku 26 px było widać, co się kupuje.
+ */
+.floor-cream {
+  --floor-colour: #f6ead8;
+  --floor-edge: #ddc9ae;
+}
+.floor-peach {
+  --floor-colour: #f8dcc4;
+  --floor-edge: #dfbb9c;
+}
+.floor-sage {
+  --floor-colour: #dfe7d8;
+  --floor-edge: #bcc9b2;
+}
+.floor-lavender {
+  --floor-colour: #e4dff0;
+  --floor-edge: #c3bcd6;
+}
+.rug-rust {
+  --rug-light: #f2caa6;
+  --rug-dark: #c9702f;
+}
+.rug-cream {
+  --rug-light: #fbf1e2;
+  --rug-dark: #e0cbaa;
+}
+.rug-rose {
+  --rug-light: #fbdfe6;
+  --rug-dark: #e79bb2;
+}
+
+/* Próbki w szafie: ten sam wzór, mniejszy kafel. */
+.swatch.swatch.swatch.swatch.swatch.floor-cream {
+  background: #f6ead8;
+}
+.swatch.floor-peach {
+  background: #f8dcc4;
+}
+.swatch.floor-sage {
+  background: #dfe7d8;
+}
+.swatch.floor-lavender {
+  background: #e4dff0;
+}
+.swatch.rug-rust {
+  background: linear-gradient(135deg, #f2caa6 0 50%, #c9702f 50% 100%);
+}
+.swatch.rug-cream {
+  background: linear-gradient(135deg, #fbf1e2 0 50%, #e0cbaa 50% 100%);
+}
+.swatch.rug-rose {
+  background: linear-gradient(135deg, #fbdfe6 0 50%, #e79bb2 50% 100%);
+}
+
+/*
+ * Tapety ze wzorem - te dodane na jesień i te, które były wcześniej.
+ *
+ * Wzór był równą siatką jednego kształtu na małym kaflu i na całej ścianie robił oczopląs: oko od
+ * razu łapie rytm i nie ma na czym odpocząć. Kafel ma teraz 170 px i trzy kształty rozstawione
+ * nierówno, w różnych rozmiarach i pod różnym kątem, więc powtórzenie odchodzi tak daleko, że go nie
+ * widać. To ma być tło, a nie tapicerka.
+ *
+ * Paski nie są wzorem do rozrzucania, więc tam "rzadziej" znaczy po prostu szerzej: cienka kreska
+ * i dużo ściany między nimi.
+ *
+ * Próbka w szafie idzie z osobnego, małego kafla z jednym kształtem - na guziku 26 px z rozrzutu nie
+ * byłoby widać nic poza szumem.
+ */
+.wall-leaves {
+  --wall-colour: #fdf3e6;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22170%22%20height%3D%22170%22%20viewBox%3D%220%200%20170%20170%22%3E%3Cg%20transform%3D%22translate(16%2022)%20rotate(-14%2018%2018)%20scale(1)%22%3E%3Cpath%20d%3D%22M4%2030C4%2014%2014%203%2032%203c3%2017-9%2029-28%2027z%22%20fill%3D%22%23e8a06b%22%2F%3E%3Cpath%20d%3D%22M6%2029C13%2021%2022%2012%2031%205%22%20stroke%3D%22%23c47a45%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20stroke%3D%22%23c47a45%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%2024c2-4%203-7%203-11M20%2017c3-3%205-5%209-6%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(104%2060)%20rotate(26%2018%2018)%20scale(0.82)%22%3E%3Cpath%20d%3D%22M4%2030C4%2014%2014%203%2032%203c3%2017-9%2029-28%2027z%22%20fill%3D%22%23e8a06b%22%2F%3E%3Cpath%20d%3D%22M6%2029C13%2021%2022%2012%2031%205%22%20stroke%3D%22%23c47a45%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20stroke%3D%22%23c47a45%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%2024c2-4%203-7%203-11M20%2017c3-3%205-5%209-6%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(54%20118)%20rotate(7%2018%2018)%20scale(0.92)%22%3E%3Cpath%20d%3D%22M4%2030C4%2014%2014%203%2032%203c3%2017-9%2029-28%2027z%22%20fill%3D%22%23e8a06b%22%2F%3E%3Cpath%20d%3D%22M6%2029C13%2021%2022%2012%2031%205%22%20stroke%3D%22%23c47a45%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20stroke%3D%22%23c47a45%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%2024c2-4%203-7%203-11M20%2017c3-3%205-5%209-6%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --wall-pattern-size: 170px 170px;
+}
+.wall-pumpkins {
+  --wall-colour: #fdece0;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22170%22%20height%3D%22170%22%20viewBox%3D%220%200%20170%20170%22%3E%3Cg%20transform%3D%22translate(16%2022)%20rotate(-14%2018%2018)%20scale(1)%22%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2220%22%20rx%3D%2212%22%20ry%3D%2210%22%20fill%3D%22%23e8965a%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c06a2c%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M12%2012c-2%205-2%2011%200%2016M18%2010v20M24%2012c2%205%202%2011%200%2016%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2216.5%22%20y%3D%226%22%20width%3D%223%22%20height%3D%225%22%20rx%3D%221.5%22%20fill%3D%22%23c06a2c%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(104%2060)%20rotate(26%2018%2018)%20scale(0.82)%22%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2220%22%20rx%3D%2212%22%20ry%3D%2210%22%20fill%3D%22%23e8965a%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c06a2c%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M12%2012c-2%205-2%2011%200%2016M18%2010v20M24%2012c2%205%202%2011%200%2016%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2216.5%22%20y%3D%226%22%20width%3D%223%22%20height%3D%225%22%20rx%3D%221.5%22%20fill%3D%22%23c06a2c%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(54%20118)%20rotate(7%2018%2018)%20scale(0.92)%22%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2220%22%20rx%3D%2212%22%20ry%3D%2210%22%20fill%3D%22%23e8965a%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c06a2c%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M12%2012c-2%205-2%2011%200%2016M18%2010v20M24%2012c2%205%202%2011%200%2016%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2216.5%22%20y%3D%226%22%20width%3D%223%22%20height%3D%225%22%20rx%3D%221.5%22%20fill%3D%22%23c06a2c%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --wall-pattern-size: 170px 170px;
+}
+.wall-mushrooms {
+  --wall-colour: #f6efe4;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22170%22%20height%3D%22170%22%20viewBox%3D%220%200%20170%20170%22%3E%3Cg%20transform%3D%22translate(16%2022)%20rotate(-14%2018%2018)%20scale(1)%22%3E%3Cpath%20d%3D%22M4%2018c0-8%206-13%2014-13s14%205%2014%2013z%22%20fill%3D%22%23e08a86%22%2F%3E%3Cg%20fill%3D%22%23bd6360%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2214%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%228%22%20r%3D%221.8%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M14%2018h8v8a4%204%200%200%201-8%200z%22%20fill%3D%22%23bd6360%22%20opacity%3D%220.55%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(104%2060)%20rotate(26%2018%2018)%20scale(0.82)%22%3E%3Cpath%20d%3D%22M4%2018c0-8%206-13%2014-13s14%205%2014%2013z%22%20fill%3D%22%23e08a86%22%2F%3E%3Cg%20fill%3D%22%23bd6360%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2214%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%228%22%20r%3D%221.8%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M14%2018h8v8a4%204%200%200%201-8%200z%22%20fill%3D%22%23bd6360%22%20opacity%3D%220.55%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(54%20118)%20rotate(7%2018%2018)%20scale(0.92)%22%3E%3Cpath%20d%3D%22M4%2018c0-8%206-13%2014-13s14%205%2014%2013z%22%20fill%3D%22%23e08a86%22%2F%3E%3Cg%20fill%3D%22%23bd6360%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2214%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%228%22%20r%3D%221.8%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M14%2018h8v8a4%204%200%200%201-8%200z%22%20fill%3D%22%23bd6360%22%20opacity%3D%220.55%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --wall-pattern-size: 170px 170px;
+}
+.wall-acorns {
+  --wall-colour: #f7f0df;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22170%22%20height%3D%22170%22%20viewBox%3D%220%200%20170%20170%22%3E%3Cg%20transform%3D%22translate(16%2022)%20rotate(-14%2018%2018)%20scale(1)%22%3E%3Cpath%20d%3D%22M10%2015h16v6c0%206-3%2010-8%2010s-8-4-8-10z%22%20fill%3D%22%23dfb277%22%2F%3E%3Cpath%20d%3D%22M8%2014a10%207%200%200%201%2020%200%201.5%201.5%200%200%201-1.5%201.5h-17A1.5%201.5%200%200%201%208%2014z%22%20fill%3D%22%23a97b45%22%2F%3E%3Crect%20x%3D%2216.5%22%20y%3D%224%22%20width%3D%223%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%23a97b45%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(104%2060)%20rotate(26%2018%2018)%20scale(0.82)%22%3E%3Cpath%20d%3D%22M10%2015h16v6c0%206-3%2010-8%2010s-8-4-8-10z%22%20fill%3D%22%23dfb277%22%2F%3E%3Cpath%20d%3D%22M8%2014a10%207%200%200%201%2020%200%201.5%201.5%200%200%201-1.5%201.5h-17A1.5%201.5%200%200%201%208%2014z%22%20fill%3D%22%23a97b45%22%2F%3E%3Crect%20x%3D%2216.5%22%20y%3D%224%22%20width%3D%223%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%23a97b45%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(54%20118)%20rotate(7%2018%2018)%20scale(0.92)%22%3E%3Cpath%20d%3D%22M10%2015h16v6c0%206-3%2010-8%2010s-8-4-8-10z%22%20fill%3D%22%23dfb277%22%2F%3E%3Cpath%20d%3D%22M8%2014a10%207%200%200%201%2020%200%201.5%201.5%200%200%201-1.5%201.5h-17A1.5%201.5%200%200%201%208%2014z%22%20fill%3D%22%23a97b45%22%2F%3E%3Crect%20x%3D%2216.5%22%20y%3D%224%22%20width%3D%223%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%23a97b45%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --wall-pattern-size: 170px 170px;
+}
+.wall-dots {
+  --wall-colour: #cbe4ff;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22170%22%20height%3D%22170%22%20viewBox%3D%220%200%20170%20170%22%3E%3Cg%20transform%3D%22translate(16%2022)%20rotate(-14%2018%2018)%20scale(1)%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%227%22%20fill%3D%22%23ffffff%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%223%22%20fill%3D%22%23a9d2f7%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(104%2060)%20rotate(26%2018%2018)%20scale(0.82)%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%227%22%20fill%3D%22%23ffffff%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%223%22%20fill%3D%22%23a9d2f7%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(54%20118)%20rotate(7%2018%2018)%20scale(0.92)%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%227%22%20fill%3D%22%23ffffff%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%223%22%20fill%3D%22%23a9d2f7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --wall-pattern-size: 170px 170px;
+}
+.wall-stars {
+  --wall-colour: #e3dbff;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22170%22%20height%3D%22170%22%20viewBox%3D%220%200%20170%20170%22%3E%3Cg%20transform%3D%22translate(16%2022)%20rotate(-14%2018%2018)%20scale(1)%22%3E%3Cpath%20d%3D%22M18%203l4.2%208.8%209.8%201.3-7.1%206.8%201.8%209.7L18%2025l-8.7%204.6%201.8-9.7L4%2013.1l9.8-1.3z%22%20fill%3D%22%23fff3ae%22%20stroke%3D%22%23e0c65e%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(104%2060)%20rotate(26%2018%2018)%20scale(0.82)%22%3E%3Cpath%20d%3D%22M18%203l4.2%208.8%209.8%201.3-7.1%206.8%201.8%209.7L18%2025l-8.7%204.6%201.8-9.7L4%2013.1l9.8-1.3z%22%20fill%3D%22%23fff3ae%22%20stroke%3D%22%23e0c65e%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(54%20118)%20rotate(7%2018%2018)%20scale(0.92)%22%3E%3Cpath%20d%3D%22M18%203l4.2%208.8%209.8%201.3-7.1%206.8%201.8%209.7L18%2025l-8.7%204.6%201.8-9.7L4%2013.1l9.8-1.3z%22%20fill%3D%22%23fff3ae%22%20stroke%3D%22%23e0c65e%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --wall-pattern-size: 170px 170px;
+}
+.wall-clouds {
+  --wall-colour: #d3ebff;
+  --wall-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22170%22%20height%3D%22170%22%20viewBox%3D%220%200%20170%20170%22%3E%3Cg%20transform%3D%22translate(16%2022)%20rotate(-14%2018%2018)%20scale(1)%22%3E%3Cpath%20d%3D%22M9%2026a7%207%200%200%201%201-13.9%2010%2010%200%200%201%2019%202A6%206%200%200%201%2028%2026z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M12%2022h13%22%20stroke%3D%22%23c2e0f7%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(104%2060)%20rotate(26%2018%2018)%20scale(0.82)%22%3E%3Cpath%20d%3D%22M9%2026a7%207%200%200%201%201-13.9%2010%2010%200%200%201%2019%202A6%206%200%200%201%2028%2026z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M12%2022h13%22%20stroke%3D%22%23c2e0f7%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(54%20118)%20rotate(7%2018%2018)%20scale(0.92)%22%3E%3Cpath%20d%3D%22M9%2026a7%207%200%200%201%201-13.9%2010%2010%200%200%201%2019%202A6%206%200%200%201%2028%2026z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M12%2022h13%22%20stroke%3D%22%23c2e0f7%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --wall-pattern-size: 170px 170px;
+}
+.wall-stripes {
+  --wall-colour: #ffeada;
+  --wall-pattern: repeating-linear-gradient(90deg, #ffd6b4 0 10px, transparent 10px 92px);
+  --wall-pattern-size: auto;
+}
+
+/* Próbki w szafie: jeden kształt, mały kafel. */
+.swatch.wall-leaves {
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2242%22%20height%3D%2242%22%20viewBox%3D%220%200%2042%2042%22%3E%3Cg%20transform%3D%22translate(3%203)%22%3E%3Cpath%20d%3D%22M4%2030C4%2014%2014%203%2032%203c3%2017-9%2029-28%2027z%22%20fill%3D%22%23e8a06b%22%2F%3E%3Cpath%20d%3D%22M6%2029C13%2021%2022%2012%2031%205%22%20stroke%3D%22%23c47a45%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20stroke%3D%22%23c47a45%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%2024c2-4%203-7%203-11M20%2017c3-3%205-5%209-6%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 17px 17px,
+    #fdf3e6;
+}
+.swatch.wall-pumpkins {
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2242%22%20height%3D%2242%22%20viewBox%3D%220%200%2042%2042%22%3E%3Cg%20transform%3D%22translate(3%203)%22%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2220%22%20rx%3D%2212%22%20ry%3D%2210%22%20fill%3D%22%23e8965a%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c06a2c%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M12%2012c-2%205-2%2011%200%2016M18%2010v20M24%2012c2%205%202%2011%200%2016%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2216.5%22%20y%3D%226%22%20width%3D%223%22%20height%3D%225%22%20rx%3D%221.5%22%20fill%3D%22%23c06a2c%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 17px 17px,
+    #fdece0;
+}
+.swatch.wall-mushrooms {
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2242%22%20height%3D%2242%22%20viewBox%3D%220%200%2042%2042%22%3E%3Cg%20transform%3D%22translate(3%203)%22%3E%3Cpath%20d%3D%22M4%2018c0-8%206-13%2014-13s14%205%2014%2013z%22%20fill%3D%22%23e08a86%22%2F%3E%3Cg%20fill%3D%22%23bd6360%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2214%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%228%22%20r%3D%221.8%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M14%2018h8v8a4%204%200%200%201-8%200z%22%20fill%3D%22%23bd6360%22%20opacity%3D%220.55%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 17px 17px,
+    #f6efe4;
+}
+.swatch.wall-acorns {
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2242%22%20height%3D%2242%22%20viewBox%3D%220%200%2042%2042%22%3E%3Cg%20transform%3D%22translate(3%203)%22%3E%3Cpath%20d%3D%22M10%2015h16v6c0%206-3%2010-8%2010s-8-4-8-10z%22%20fill%3D%22%23dfb277%22%2F%3E%3Cpath%20d%3D%22M8%2014a10%207%200%200%201%2020%200%201.5%201.5%200%200%201-1.5%201.5h-17A1.5%201.5%200%200%201%208%2014z%22%20fill%3D%22%23a97b45%22%2F%3E%3Crect%20x%3D%2216.5%22%20y%3D%224%22%20width%3D%223%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%23a97b45%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 17px 17px,
+    #f7f0df;
+}
+.swatch.wall-dots {
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2242%22%20height%3D%2242%22%20viewBox%3D%220%200%2042%2042%22%3E%3Cg%20transform%3D%22translate(3%203)%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%227%22%20fill%3D%22%23ffffff%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%223%22%20fill%3D%22%23a9d2f7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 17px 17px,
+    #cbe4ff;
+}
+.swatch.wall-stars {
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2242%22%20height%3D%2242%22%20viewBox%3D%220%200%2042%2042%22%3E%3Cg%20transform%3D%22translate(3%203)%22%3E%3Cpath%20d%3D%22M18%203l4.2%208.8%209.8%201.3-7.1%206.8%201.8%209.7L18%2025l-8.7%204.6%201.8-9.7L4%2013.1l9.8-1.3z%22%20fill%3D%22%23fff3ae%22%20stroke%3D%22%23e0c65e%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 17px 17px,
+    #e3dbff;
+}
+.swatch.wall-clouds {
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2242%22%20height%3D%2242%22%20viewBox%3D%220%200%2042%2042%22%3E%3Cg%20transform%3D%22translate(3%203)%22%3E%3Cpath%20d%3D%22M9%2026a7%207%200%200%201%201-13.9%2010%2010%200%200%201%2019%202A6%206%200%200%201%2028%2026z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M12%2022h13%22%20stroke%3D%22%23c2e0f7%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 17px 17px,
+    #d3ebff;
+}
+.swatch.wall-stripes {
+  background: repeating-linear-gradient(90deg, #ffd6b4 0 3px, #ffeada 3px 13px);
+}
+
+/*
+ * The mess on the floor. It stands on bare floor in front of the cat, next to the row of toys, so a
+ * child looking at the room sees it without hunting - the whole interaction is one tap. Placed in
+ * pixels rather than a percentage: it is a fixed-size emoji, and a percentage moved it onto the cat
+ * as the room narrowed. Below 850px the cupboard takes the lower third of the room, so it moves up
+ * onto the strip of floor that is still visible there.
+ *
+ * The broom shares the mess's anchor and its size on purpose: it has to sweep across the thing it is
+ * cleaning, so one rule places both and only the two animations differ.
+ */
+.room-poop,
+.room-sweep {
+  position: absolute;
+  z-index: 3;
+  left: 82px;
+  bottom: 20px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  font-size: 72px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 4px #0000002e);
+}
+.room-poop {
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.room-poop:hover {
+  transform: scale(1.08);
+}
+/* The broom is decoration drawn over the mess, so it must never eat the tap meant for it. */
+.room-sweep {
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: 70% 90%;
+  animation: room-sweep .8s ease forwards;
+}
+.room-poop-sweeping {
+  pointer-events: none;
+  animation: room-poop-swept .8s ease forwards;
+}
+/*
+ * The sweep goes to the left, into the bare corner. To the right stand the pumpkin and the row of
+ * toys, and pushing the mess that way buried it behind them halfway through the animation.
+ */
+@keyframes room-sweep {
+  0% { transform: translate(76px, -34px) rotate(40deg) scale(1.3); opacity: 0; }
+  20% { opacity: 1; }
+  55% { transform: translate(8px, -6px) rotate(6deg) scale(1.3); opacity: 1; }
+  100% { transform: translate(-64px, -16px) rotate(-32deg) scale(1.3); opacity: 0; }
+}
+@keyframes room-poop-swept {
+  0% { transform: none; opacity: 1; }
+  40% { transform: translateX(-14px) rotate(-12deg); opacity: 1; }
+  100% { transform: translateX(-62px) rotate(-35deg) scale(.25); opacity: 0; }
+}
+/*
+ * Between 851 and 1200px the room is only about 530px wide and the row of toys starts 156px in, so
+ * the mess has to sit lower and further left than it does in the wide room.
+ */
+@media (min-width: 851px) and (max-width: 1200px) {
+  .room-poop,
+  .room-sweep {
+    left: 14px;
+    bottom: 12px;
+    font-size: 52px;
+  }
+}
+/*
+ * On a tablet the cupboard takes the lower third and the row of toys runs the full width above it,
+ * so the only bare floor left is the strip between the scratching post and the rug. The mess stands
+ * there, above the toys rather than among them.
+ */
+@media (max-width: 850px) {
+  .room-poop,
+  .room-sweep {
+    left: 88px;
+    bottom: 262px;
+    font-size: 64px;
+  }
+}
+/* Asked for less movement: the mess simply goes, without the sweep. */
+@media (prefers-reduced-motion: reduce) {
+  .room-sweep,
+  .room-poop-sweeping {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- the white cat and the squishies */
+
+/* The white cat sleeps in its own picture; the open eyes drawn over it are hidden in that scene. */
+.pet-skin-snow.pet-world-sleep .pet-visual > img{ content: url('/assets/cat-snow-sleep.png'); }
+.pet-costume.pet-face{ z-index: 6; }
+.closet-skins img{ width: 100%; height: 100%; object-fit: contain; }
+
+/* A squishy sits in front of the cat's paws; every tap squashes it flat once and it springs back.
+   It is re-mounted on each tap (a React key), which is what restarts the animation. */
+.squishy-show{ position: absolute; z-index: 9; left: 50%; bottom: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 104px; line-height: 1; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transform: translateX(-50%); transform-origin: 50% 100%; animation: squishy-squeeze .55s ease-in-out; }
+@keyframes squishy-squeeze{
+  0%, 100%{ transform: translateX(-50%) scale(1, 1); }
+  35%{ transform: translateX(-50%) scale(1.45, .5); }
+  65%{ transform: translateX(-50%) scale(.85, 1.2); }
+}
+/* Some squishies are pulled long sideways and snap back, instead of being squashed flat. */
+.squishy-show.squishy-stretch{ animation: squishy-stretch .55s ease-in-out; }
+@keyframes squishy-stretch{
+  0%, 100%{ transform: translateX(-50%) scale(1, 1); }
+  45%{ transform: translateX(-50%) scale(2.1, .7); }
+  60%{ transform: translateX(-50%) scale(2.2, .65); }
+  80%{ transform: translateX(-50%) scale(.85, 1.15); }
+}
+/* There is no emoji for a coloured squishy cube: the ice cube is run through the rainbow, in the room and on the shelf. */
+[data-testid="closet-sq-cube"],
+[data-testid="shop-sq-cube"] .product-picture{ animation: squishy-rainbow 3s linear infinite; }
+.squishy-show.squishy-rainbow{ animation: squishy-stretch .55s ease-in-out, squishy-rainbow 1.1s linear infinite; }
+@keyframes squishy-rainbow{ from{ filter: saturate(2.4) hue-rotate(0deg); } to{ filter: saturate(2.4) hue-rotate(360deg); } }
+/* Squishies look soft and round: a shadow on the floor under them and a gloss where the light falls.
+   The emoji and the drawn ones get the same treatment, so the set reads as one. */
+.squishy-pic{ position: relative; display: inline-block; width: 1em; height: 1em; line-height: 1; filter: drop-shadow(0 .07em .05em rgba(70, 40, 20, .35)); }
+.squishy-pic svg{ display: block; width: 100%; height: 100%; }
+.squishy-pic::after{ content: ""; position: absolute; left: 22%; top: 16%; width: 30%; height: 18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0)); pointer-events: none; }
+.squishy-show::before{ content: ""; position: absolute; left: 12%; right: 12%; bottom: -.04em; height: .12em; border-radius: 50%; background: radial-gradient(closest-side, rgba(60, 35, 20, .3), rgba(60, 35, 20, 0)); }
+[data-testid="closet-squishies"] .closet-rail > button{ font-size: 42px; }
+[data-testid="shop-squishies"] .product-picture{ font-size: 64px; }
+@media (prefers-reduced-motion: reduce){ .squishy-show, .squishy-show.squishy-stretch, .squishy-show.squishy-rainbow{ animation: none; } }

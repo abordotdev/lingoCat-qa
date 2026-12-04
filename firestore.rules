@@ -1,0 +1,31 @@
+rules_version = '2';
+
+/*
+ * One account is one learner, and this file is what makes that true. Without it the separation
+ * between two children would live only in the app's own code, where a single bug could show one
+ * child another child's cards. Here the database itself refuses.
+ *
+ * Everything not matched below is denied: Firestore starts closed, so there is no catch-all to
+ * write. Guests never reach this file at all - they play on browser storage and sync nothing.
+ *
+ * Deploy with: firebase deploy --only firestore:rules
+ */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // The profile document holds progress, coins, rewards and the state of the pet.
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      // Cards and snapshots live underneath and follow the same rule. The recursive wildcard covers
+      // both, so a third subcollection added later cannot accidentally ship unprotected.
+      match /{document=**} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+  }
+}
